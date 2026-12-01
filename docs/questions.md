@@ -37,18 +37,18 @@ Q-004 เป็นต้นไปรวบรวมจาก `docs/requirements/
 | Q-008 | ทั้งเว็บ (Kiro พบระหว่างทำ automation) | ทุกหน้าต้องมี `<meta name="viewport" content="width=device-width, initial-scale=1">` ใช่หรือไม่? หากไม่มี mobile จะแสดงเป็น desktop ย่อขนาด | เป็น cross-cutting check ทุกหน้า; ถ้าไม่มี ผลทดสอบ mobile/tablet ยังใช้ได้ และจะแสดง layout ที่พังออกมาเป็นบั๊กของเว็บ (ต้องรู้ว่า dev ตั้งใจให้มีทุกหน้า เพื่อบันทึกเป็นบั๊กได้ ไม่ใช่ assumption) | รอตอบ |
 | Q-009 | Get in Touch, Home, Contact Us, Solutions ×4, Chat AI | Get in Touch เป็น popup modal (Desktop/Tablet) / bottom sheet (Mobile) ไม่ใช่หน้า — ยืนยันจุดเปิด (nav, ปุ่มในหน้า, 404, Chat AI "Demo Form", CTA ต่าง ๆ) และมี URL/hash ของตัวเองหรือไม่ (deep link ได้ไหม)? ฟอร์ม inline บน Home/Contact/Solutions เป็น component + endpoint เดียวกับ modal หรือไม่ (preset ค่าตาม source?) | กำหนดวิธีเปิดฟอร์มในเทส, ลดเคสซ้ำถ้าเป็น component เดียวกัน | รอตอบ |
 | Q-010 | Contact Us, Get in Touch, Chat AI | ทดสอบการส่งฟอร์มจริงอย่างปลอดภัยได้อย่างไร: มี test inbox / sandbox / test mode / header ข้ามการส่งจริง หรือ mock endpoint หรือไม่? endpoint + payload + field name? มี anti-spam (reCAPTCHA/honeypot) หรือไม่ | ปัจจุบันส่งจริงเฉพาะ `ALLOW_SUBMIT=yes`; captcha จะทำให้ automate การส่งไม่ได้ | รอตอบ |
-| Q-011 | Home, Cookies Policy | Cookie consent: banner แสดงทุกหน้าหรือเฉพาะ Home? กด ✕/คลิก overlay = reject หรือไม่บันทึก? banner TH มีแค่ `ยอมรับ` (ไม่มี Reject all / Cookie Settings) ยึดแบบไหนตาม PDPA? ค่าเริ่มต้น toggle (Functional = ON ในดีไซน์) ควร OFF ทั้งหมดหรือไม่? | เคส consent ทุกหน้า, ต้องจัดการ banner ก่อนเทสอื่น (storageState) | รอตอบ |
+| Q-011 | Home, Cookies Policy | Cookie consent: banner แสดงทุกหน้าหรือเฉพาะ Home? กด ✕/คลิก overlay = reject หรือไม่บันทึก? banner TH มีแค่ `ยอมรับ` (ไม่มี Reject all / Cookie Settings) ยึดแบบไหนตาม PDPA? ค่าเริ่มต้น toggle (Functional = ON ในดีไซน์) ควร OFF ทั้งหมดหรือไม่? (Cookies: อ่าน Figma ละเอียด 2026-12-01 พบว่า banner ไม่มีปุ่ม ✕ ทุก viewport — ยืนยันว่าผู้ใช้ต้องเลือก Accept/Reject/Settings เท่านั้นใช่หรือไม่) | เคส consent ทุกหน้า, ต้องจัดการ banner ก่อนเทสอื่น (storageState) | รอตอบ |
 | Q-012 | Cookies Policy | ต้องเพิ่มลิงก์ "Cookie Settings" ใน footer หรือไม่ (เนื้อหาอ้างถึง แต่ footer ไม่มี) | เคสเปิด Cookie Settings ภายหลัง | รอตอบ |
 | Q-013 | 404, Terms, Privacy, Cookies, Solutions ×4 | ชื่อลิงก์ footer "Term and Conditions" (ไม่มี s) ไม่ตรงกับ H1 "Terms and Conditions" — แก้หรือคงไว้? | ค่า expected ข้อความลิงก์ footer ทุกหน้า | รอตอบ |
-| Q-014 | Home, 404, Privacy, Terms, Media, (Solutions) | ลำดับลิงก์ Service ใน footer: Desktop (Platform, Service, Media, Tech) vs Tablet/Mobile (Platform, Media, Service, Tech) — ตั้งใจหรือผิดพลาด? | เคส footer consistent ทุกหน้า/ทุก viewport | รอตอบ |
+| Q-014 | Home, 404, Privacy, Terms, Media, (Solutions), Contact Us | ลำดับลิงก์ Service ใน footer: Desktop (Platform, Service, Media, Tech) vs Tablet/Mobile (Platform, Media, Service, Tech) — ตั้งใจหรือผิดพลาด? (ยืนยันแล้วที่ความละเอียดเต็มว่าต่างกันจริงบน Contact Us Tablet/Mobile, Home Tablet, Privacy Tablet/Mobile — อ่าน Figma ละเอียด 2026-12-01; ต้องการการตัดสินใจด้านดีไซน์) | เคส footer consistent ทุกหน้า/ทุก viewport | รอตอบ |
 | Q-015 | Privacy, Terms | ที่อยู่ไม่ตรงกัน: การ์ด Contact "47/313 Kaitak Building, 5th Floor, ..." vs footer "47/313 Popular Road, Ban Mai Subdistrict, ..." — ใช้แบบใด? | ค่า expected ที่อยู่ | รอตอบ |
 | Q-016 | Terms, Privacy, Cookies, Chat AI | เบอร์โทร/อีเมลเป็นลิงก์ `tel:` / `mailto:` หรือไม่ | assert `href` | รอตอบ |
 | Q-017 | Home, Contact Us, About Us, Solutions ×3 | Careers = TBD: ซ่อน, disabled หรือลิงก์ `#`? | เคสลิงก์ Careers / link checker ต้อง exclude หรือไม่ | รอตอบ |
 | Q-018 | 404 | ปี copyright 2026 คงที่หรือดึงปีปัจจุบัน | ค่า expected footer | รอตอบ |
 | Q-019 | 404, Menu | ไม่มี hover/focus/active state ของปุ่ม/รายการเมนูในดีไซน์ — มี spec หรือไม่ | visual/a11y check focus visible | รอตอบ |
-| Q-020 | About Us, Privacy | Mobile Navbar ไม่แสดง EN/TH และ Get in Touch — ย้ายไปอยู่ในเมนู ≡ ใช่หรือไม่ | เคส navbar mobile | รอตอบ |
-| Q-021 | Home, About, Solutions ×4 | Partner/Customer logo บน Mobile/Tablet: กริด 4×2 ไม่มีลูกศร หรือ carousel swipe (note ขัดกับดีไซน์)? tab เริ่มต้น Our Trust Customer คือ Brands หรือ tab แรก? | เคส interaction ของ section ที่ใช้ซ้ำหลายหน้า | รอตอบ |
-| Q-022 | Contact Us, Chat AI | ตำแหน่ง Chat launcher: fixed bottom-right (Dev Note) ทุกหน้าหรือตามดีไซน์ Desktop ใต้ hero? | เคส launcher ทุกหน้า | รอตอบ |
+| Q-020 | About Us, Privacy, Cookies Policy, EVP Tech | Mobile Navbar ไม่แสดง EN/TH และ Get in Touch — ย้ายไปอยู่ในเมนู ≡ ใช่หรือไม่ (ยืนยันแล้วบน About Us, Cookies Policy, EVP Tech ว่า Navbar Mobile มีเฉพาะโลโก้ + ≡ — อ่าน Figma ละเอียด 2026-12-01; ยังเหลือคำถามว่าย้ายเข้าเมนู ≡ หรือไม่) | เคส navbar mobile | รอตอบ |
+| Q-021 | Home, About, Solutions ×4 | Partner/Customer logo บน Mobile/Tablet: กริด 4×2 ไม่มีลูกศร หรือ carousel swipe (note ขัดกับดีไซน์)? tab เริ่มต้น Our Trust Customer คือ Brands หรือ tab แรก? (EVP Tech: ยืนยันแล้วว่า T/M เป็นกริดไม่มีลูกศร 8 โลโก้ — Tablet 8×1, Mobile 4×2 — อ่าน Figma ละเอียด 2026-12-01; สำหรับ Tech เหลือคำถามเดียว: ถ้ามีโลโก้เกิน 8 จะเป็นอย่างไร (Dev note บอก swipe)) | เคส interaction ของ section ที่ใช้ซ้ำหลายหน้า | รอตอบ |
+| Q-022 | Contact Us, Chat AI, EVP Tech | ตำแหน่ง Chat launcher: fixed bottom-right (Dev Note) ทุกหน้าหรือตามดีไซน์ Desktop ใต้ hero? (EVP Tech: Floating Chat Button [15] ไม่ปรากฏในเฟรม Tablet/Mobile — ต้องแสดงบน T/M หรือไม่ และอยู่ตำแหน่งใด) | เคส launcher ทุกหน้า | รอตอบ |
 | Q-023 | Home, Solutions ×4, Get in Touch, Contact Us | ข้อความ validation / error / loading / success ของฟอร์มไม่มีในดีไซน์ (บางหน้า) — ข้อความจริงคืออะไร และ Success เป็น inline/toast/modal, reset ฟอร์มหรือไม่ | ค่า expected ของเคส negative/positive ฟอร์มทั้งหมด | รอตอบ |
 | Q-024 | Home, Get in Touch, Chat AI, Solutions ×4 | ตัวเลือก "Your Interest" แต่ละหน้า (Home 5 ตัวเลือก?), ค่า value/key ใน payload, single vs multi-select (Service = single, Tech = multi), label "Your Interest" vs "I'm interested in", "Other" vs "Other Eventpass Solutions" | เคส dropdown และ payload | รอตอบ |
 | Q-025 | Home, Contact Us, Get in Touch | Phone: รายการ country code (นอกจาก +66), กติกา 9–10 หลักใช้ทุกประเทศหรือเฉพาะ +66, รับ 0 นำหน้า/ช่องว่างไหม | เคส validation phone | รอตอบ |
@@ -61,6 +61,10 @@ Q-004 เป็นต้นไปรวบรวมจาก `docs/requirements/
 | Q-028 | Home, Platform | Chips (Eventpass Application/Ticket/Passport/Travel) และ badge App Store / Google Play คลิกได้หรือไม่ เป็นภาพหรือ HTML | เคสลิงก์ใน banner | รอตอบ |
 | Q-029 | Home | โลโก้ลูกค้าบน Mobile ซ้ำ — placeholder หรือจริง? จำนวนโลโก้ต่อ tab | ค่า expected จำนวน | รอตอบ |
 | Q-030 | Home | Mobile Solution banner ไม่มี chips และคำบรรยายต่างจาก Desktop — ตั้งใจหรือไม่ | เคส responsive | รอตอบ |
+| Q-080 | Home | BU cards เวอร์ชัน TH ใช้คำอธิบายเดียวกันทุกการ์ด — เป็น placeholder หรือไม่ ขอข้อความจริง | ค่า expected ข้อความ TH | รอตอบ |
+| Q-081 | Home | ปุ่ม Solution banner ใน TH ยังเป็น "EXPLORE" ขณะที่ BU cards ใช้ `ดูเพิ่มเติม` — ตั้งใจหรือควรแปล | ค่า expected label ปุ่ม TH | รอตอบ |
+| Q-082 | Home | ไม่มีดีไซน์ Tablet TH / Mobile TH — ข้อความไทยยาว (เช่น "ภาครัฐและองค์กรไม่แสวงหากำไร") ต้องตัดบรรทัด/เลื่อน (scroll) อย่างไร | เคส responsive TH / overflow | รอตอบ |
+| Q-083 | Home | Our Trust Partner แสดงโลโก้ต่อหน้าไม่เท่ากัน (Desktop 8, Tablet 6) — จำนวนต่อหน้าแต่ละ breakpoint (รวม Mobile) คือเท่าไร | ค่า expected จำนวนโลโก้/หน้า | รอตอบ |
 
 ## Menu
 | รหัส | หน้า | คำถาม | ทำไมต้องรู้ | สถานะ |
@@ -77,7 +81,9 @@ Q-004 เป็นต้นไปรวบรวมจาก `docs/requirements/
 | Q-036 | About Us | MileStones: CMS หรือ hard-code? ข้อความการ์ดยัง Lorem ipsum; "Recent" vs 2025 (ไม่มี tab 2025 แต่การ์ดเขียน "Recent 2025") | ค่า expected tab/การ์ด | รอตอบ |
 | Q-037 | About Us | MileStones carousel วน loop ไหม ลูกศร ‹ แสดงเมื่อใด | เคส carousel | รอตอบ |
 | Q-038 | About Us | Our Leaders: ข้อความรองยัง Lorem ipsum, มีกลุ่มอื่นนอกจาก "C Level"? ไอคอน Values ยัง placeholder | ค่า expected | รอตอบ |
-| Q-039 | About Us | เฟรมกลุ่มขวา (อย่างละ 2 ต่อ viewport) ต่างกันอย่างไร (TH? state?) — ไม่มีป้าย อ่านจากภาพย่อ; ข้อความในไทม์ไลน์ตัวเล็กมาก อาจอ่านผิด (เช่น "Roo-young") | spec อาจไม่ครบ ต้องตรวจกับ Figma ต้นฉบับ | รอตอบ |
+| Q-039 | About Us | เฟรมกลุ่มขวา (อย่างละ 2 ต่อ viewport) ต่างกันอย่างไร (TH? state?) — ไม่มีป้าย อ่านจากภาพย่อ; ข้อความในไทม์ไลน์ตัวเล็กมาก อาจอ่านผิด (เช่น "Roo-young") → คำตอบ: เฟรมกลุ่มขวาทั้ง 6 เฟรมเป็น EN ซ้ำกับกลุ่มซ้าย (ไม่ใช่ TH/state อื่น); "Roo-young" สะกดถูก (โลโก้ "รู้ยัง") (อ่าน Figma ละเอียด 2026-12-01). คำถามที่เหลือ: เฟรมกลุ่มขวาเป็นสำเนาสำรอง หรือ placeholder สำหรับเวอร์ชัน TH? ถ้ามีแผนทำ TH ขอดีไซน์/ข้อความ TH | ค่า expected เวอร์ชัน TH (Q-006) | รอตอบ |
+| Q-075 | About Us | ไทม์ไลน์มีปี 2019 และ 2019-2020 แยกกัน แต่ tab Milestones มีแค่ 2019-2020 — รายการของปี 2019 แสดงใน tab ใด | ค่า expected tab/การ์ด Milestones | รอตอบ |
+| Q-076 | About Us | โลโก้วงกลม 5 อัน (2024) และตราวงกลม 2 อัน (2022) ในไทม์ไลน์เป็นแบรนด์อะไร (อ่านชื่อไม่ออก) | ค่า expected `alt` ของรูป | รอตอบ |
 
 ## Get in Touch
 | รหัส | หน้า | คำถาม | ทำไมต้องรู้ | สถานะ |
@@ -103,13 +109,16 @@ Q-004 เป็นต้นไปรวบรวมจาก `docs/requirements/
 | Q-054 | Media | Dev note 08 "ภาพเต็มความกว้าง 1:1" หมายถึงอะไร; การ์ดบริการ 3 ใบ/highlight banner ต้องมี CTA ไหม; ชื่อ "Our Trust Partner" vs "Our Trusted Customers" | visual/ลิงก์ | รอตอบ |
 | Q-055 | Tech | ภาพ Data Intelligence Platform placeholder; AI section note 6 การ์ดแต่ดีไซน์มี 5 — การ์ดที่ 6? Certificate note 4 แต่มี aws PARTNER เพิ่ม | ค่า expected จำนวน | รอตอบ |
 | Q-056 | Tech | ปลายทาง EXPLORE "{{ Web แยก BU3 TECH }}" URL จริง เปิด tab ใหม่ไหม; www.palmmind.com เป็นลิงก์หรือแค่ภาพ | เคสลิงก์ภายนอก | รอตอบ |
-| Q-057 | Tech, Platform, Service | คำผิดในดีไซน์ "Project Delevered", "...atfrom" และหัวข้อย่อยทุก platform เหมือนกัน (placeholder?) — แก้หรือคงไว้ | ค่า expected ข้อความ | รอตอบ |
+| Q-057 | Tech, Platform, Service | คำผิดในดีไซน์ "Project Delevered", "...atfrom" และหัวข้อย่อยทุก platform เหมือนกัน (placeholder?) — แก้หรือคงไว้ (Tech: พบเพิ่มว่า bullet " Exhibitor Portal" มีช่องว่างนำหน้า — อ่าน Figma ละเอียด 2026-12-01) | ค่า expected ข้อความ | รอตอบ |
+| Q-077 | Tech | AI cards บน Tablet เป็น 3+2 เหลือช่องว่างในแถวล่าง — ตั้งใจชิดซ้าย หรือควรจัดกึ่งกลาง / รอการ์ดที่ 6 (ดู Q-055) | visual/layout tablet | รอตอบ |
+| Q-084 | Tech | สีคำอธิบาย/หัวข้อย่อยของ platform บน Tablet/Mobile สลับเทา/เข้ม — ตั้งใจหรือไม่ | visual T/M | รอตอบ |
 
 ## Contact Us
 | รหัส | หน้า | คำถาม | ทำไมต้องรู้ | สถานะ |
 |---|---|---|---|---|
 | Q-058 | Contact Us | ปุ่มแผนที่ "Open in Maps" (Dev Note) แต่ UI `เปิดใน Maps` — ภาษาตาม Google embed หรือกำหนดเอง | ค่า expected (embed ใน iframe ควร test แบบ manual) | รอตอบ |
-| Q-059 | Contact Us | Intro ยัง Lorem ipsum — รอข้อความจริง EN/TH; ฟอร์ม/footer Mobile และส่วนล่าง Tablet อ่านจาก overview ความละเอียดต่ำ | spec อาจไม่ครบ | รอตอบ |
+| Q-059 | Contact Us | Intro ยัง Lorem ipsum — รอข้อความจริง EN/TH; ฟอร์ม/footer Mobile และส่วนล่าง Tablet อ่านจาก overview ความละเอียดต่ำ → คำตอบ: อ่านซ้ำที่ความละเอียดเต็มแล้ว ฟิลด์ 5 ตัว label/placeholder/required/ปุ่ม `SEND MESSAGE` ตรงกันทั้ง 3 breakpoint, footer ลำดับ Service ต่างกัน (ดู Q-014) (อ่าน Figma ละเอียด 2026-12-01). ส่วนที่ยังรอ: ข้อความ Intro จริง EN/TH | spec อาจไม่ครบ | รอตอบ |
+| Q-078 | Contact Us | ฟอร์มบน Tablet เป็น 2 คอลัมน์ (Name\|Company Email, Phone\|Your Interest) — ลำดับ Tab/DOM ต้องเป็น Name→Email→Phone→Interest ใช่หรือไม่ | เคส keyboard/a11y ลำดับ focus | รอตอบ |
 
 ## Chat AI
 | รหัส | หน้า | คำถาม | ทำไมต้องรู้ | สถานะ |
@@ -126,7 +135,8 @@ Q-004 เป็นต้นไปรวบรวมจาก `docs/requirements/
 | รหัส | หน้า | คำถาม | ทำไมต้องรู้ | สถานะ |
 |---|---|---|---|---|
 | Q-067 | Cookies Policy | คอลัมน์ Consent เขียน "Required" ให้ Functional/Analytics/Marketing — หมายถึงต้องขอความยินยอม? ควรเป็น "Consent required"/"Opt-in" | ความถูกต้องเนื้อหา PDPA | รอตอบ |
-| Q-068 | Cookies Policy | "Show cookies (n)" ขยายแล้วแสดงอะไร (ไม่มีดีไซน์) | เคส expand | รอตอบ |
+| Q-068 | Cookies Policy | "Show cookies (n)" ขยายแล้วแสดงอะไร (ไม่มีดีไซน์) (อ่าน Figma ละเอียด 2026-12-01: ยืนยันว่าไม่มี state ขยายในทุก viewport) | เคส expand | รอตอบ |
+| Q-079 | Cookies Policy | Cookie settings bottom sheet บน Mobile: ปุ่ม sticky ด้านล่างบังคำอธิบายหมวด Marketing — ตั้งใจให้ scroll พ้นได้หรือต้องแก้ layout | visual/เคส scroll bottom sheet | รอตอบ |
 | Q-069 | Privacy, Terms, Cookies | TOC: active ตาม scroll? sticky? accordion Tablet/Mobile ยุบหลังเลือกไหม (ไม่มีสถานะขยายในดีไซน์) | เคส TOC/anchor | รอตอบ |
 | Q-070 | Privacy | ปุ่ม "Contact DPO" ไปไหน (mailto:dpo@eventthai.com / Get in Touch / Contact Us) | เคสลิงก์ | รอตอบ |
 | Q-071 | Privacy, Terms | "Last updated" ค่าคงที่หรือ CMS | assert ค่า | รอตอบ |

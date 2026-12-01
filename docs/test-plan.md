@@ -85,20 +85,22 @@
 | รหัส | หน้า | automate | manual | visual | รวม | ลำดับความสำคัญ | สถานะ |
 |---|---|---|---|---|---|---|---|
 | MN | Menu | 29 | 2 | 4 | 35 | P1 | spec พร้อม · รอ BASE_URL |
-| HM | Home | 27 | 5 | 3 | 35 | P1 | spec พร้อม · รอ BASE_URL |
+| HM | Home | 35 | 5 | 4 | 44 | P1 | spec พร้อม (อ่าน Figma ละเอียดแล้ว 2026-12-01; มี 1 บรรทัดที่ติด 2 แท็ก) · รอ BASE_URL |
 | GT | Get in Touch | 26 | 3 | 2 | 31 | P1 | spec พร้อม · รอ Q-009/Q-010 |
-| CT | Contact Us | 26 | 3 | 1 | 30 | P1 | spec พร้อม (mobile อ่านจาก overview) |
+| CT | Contact Us | 28 | 3 | 2 | 33 | P1 | spec พร้อม (อ่าน Figma ละเอียดแล้ว 2026-12-01) |
 | NF | 404 | 18 | 2 | 2 | 22 | P1 | spec พร้อม · รอ Q-073 |
 | SP | EVP Platform | 26 | 3 | 5 | 34 | P2 | spec พร้อม |
 | SS | EVP Service | 28 | 4 | 4 | 36 | P2 | spec พร้อม |
 | SM | EVP Media | 27 | 4 | 6 | 37 | P2 | spec พร้อม |
-| ST | EVP Tech | 27 | 5 | 5 | 37 | P2 | spec พร้อม (mobile/tablet อ่านจาก overview) |
-| AB | About Us | 26 | 3 | 3 | 32 | P2 | spec พร้อม (เฟรมขวาอ่านจากภาพย่อ) |
+| ST | EVP Tech | 33 | 3 | 10 | 46 | P2 | spec พร้อม (อ่าน Figma ละเอียดแล้ว 2026-12-01 รอบ 2 รวม section platform บน T/M; ช่องว่างที่เหลือ: ส่วนบนของ Visitor Platform บน Tablet และ bullets ของ Data Intelligence บน Tablet ยังเห็นไม่ครบใน crop) |
+| AB | About Us | 27 | 4 | 3 | 34 | P2 | spec พร้อม (อ่าน Figma ละเอียดแล้ว 2026-12-01; เฟรมขวาเป็น EN ซ้ำกลุ่มซ้าย) |
 | CA | Chat AI | 27 | 3 | 5 | 35 | P2 | spec พร้อม · รอ Q-066 |
-| CK | Cookies Policy | 24 | 3 | 2 | 29 | P3 → ยกเป็น P2 สำหรับ cookie banner/consent (แสดงทุกหน้า + PDPA) | spec พร้อม |
-| PV | Privacy Policy | 21 | 3 | 3 | 27 | P3 | spec พร้อม |
+| CK | Cookies Policy | 27 | 4 | 3 | 34 | P3 → ยกเป็น P2 สำหรับ cookie banner/consent (แสดงทุกหน้า + PDPA) | spec พร้อม (อ่าน Figma ละเอียดแล้ว 2026-12-01) |
+| PV | Privacy Policy | 24 | 3 | 3 | 30 | P3 | spec พร้อม (อ่าน Figma ละเอียดแล้ว 2026-12-01) |
 | TM | Terms and Conditions | 20 | 3 | 2 | 25 | P3 | spec พร้อม |
-| | **รวม** | **352** | **46** | **47** | **445** | | |
+| | **รวม** | **375** | **46** | **55** | **476** | | |
+
+ยอดตามลำดับความสำคัญ: P1 = 165 (MN, HM, GT, CT, NF) · P2 = 222 (SP, SS, SM, ST, AB, CA) · P3 = 89 (CK, PV, TM; CK ส่วน banner ยกเป็น P2)
 
 ## 6. เกณฑ์เริ่ม / เกณฑ์จบ (Entry / Exit criteria)
 - เริ่ม: มี BASE_URL ที่เข้าถึงได้, route ยืนยันแล้ว, คำถาม P1 ที่ blocking ได้คำตอบ
@@ -117,7 +119,7 @@
 4. Get in Touch trigger/URL และวิธีส่งฟอร์มอย่างปลอดภัย (Q-009, Q-010)
 5. Breakpoint จริง (Q-007), โดเมนจริง (Q-004), กลไกสลับภาษา (Q-006)
 6. Mock/test hook ของ Chat AI (Q-066)
-- คำถามทั้งหมด: `docs/questions.md` (Q-001 – Q-074)
+- คำถามทั้งหมด: `docs/questions.md` (Q-001 – Q-084)
 
 ## 8. ตารางเวลา
 - (รอกำหนดหลังได้ BASE_URL) ลำดับ: P1 → P2 → P3

@@ -1,7 +1,7 @@
 # Cookies Policy
 
 > ที่มา: Figma export `figma/cookies-policy.png` (10049×9732 px) · โปรเจกต์ Web Companny (EVP Group Corporate Website) · ยังไม่มี URL จริง
-> Tiles ที่ใช้อ่าน: `tmp/cookies-policy/*.jpg`
+> Tiles ที่ใช้อ่าน: `tmp/cookies-policy/*.jpg`, `tmp/cookies-policy/refine/*.png` (high-zoom)
 
 ## ภาพรวม
 หน้า Cookies Policy (ลิงก์จาก Footer) อธิบายว่า Eventpass Group ใช้คุกกี้อย่างไรและผู้ใช้ควบคุมได้อย่างไร (อ้างอิง PDPA) พร้อมดีไซน์ **Cookie consent banner** และ **Cookie settings modal**
@@ -60,6 +60,7 @@ Frames ที่พบ (ความกว้างวัดจาก export โ
 - EN: Title `We value your privacy` · Body “We use cookies to keep our website working, remember your language and, with your permission, understand how our website is used and show you relevant Eventpass content.” · ลิงก์ `Read our Cookies Policy` · ปุ่ม `Cookie Settings` (outline), `Reject all`, `Accept all` (gradient ทั้งคู่ — น้ำหนักเท่ากัน)
 - TH: Title `เราใส่ใจความเป็นส่วนตัวของคุณ` · Body “เราใช้คุกกี้เพื่อให้เว็บไซต์ทำงานได้ จดจำภาษาที่คุณเลือก และเมื่อได้รับความยินยอม เพื่อวิเคราะห์การใช้งานเว็บไซต์และแสดงเนื้อหาของ Eventpass ที่ตรงกับความสนใจของคุณ” · ลิงก์ `อ่านนโยบายคุกกี้` · ปุ่ม `ตั้งค่าคุกกี้`, `ปฏิเสธทั้งหมด`, `ยอมรับทั้งหมด`
 - ลำดับปุ่ม: Desktop/Tablet = Cookie Settings, Reject all, Accept all (แถวเดียว ชิดขวา); Mobile = `Reject all` + `Accept all` แถวบน, `Cookie Settings` เต็มความกว้างแถวล่าง
+- ไอคอนคุกกี้ gradient อยู่ซ้ายของข้อความ (Desktop) / ซ้ายของ Title (Tablet/Mobile) · `Cookie Settings` = ปุ่ม outline ขอบดำ, `Reject all` และ `Accept all` = gradient ตัวอักษรขาวเหมือนกันทุกประการ · ลิงก์ `Read our Cookies Policy` สีส้มขีดเส้นใต้ · ข้อความ TH ตรวจแล้วตรงกับ Tablet TH และ Mobile TH
 
 ### Cookie settings modal
 - Title `Cookie settings` + ปุ่มปิด `✕`
@@ -72,7 +73,8 @@ Frames ที่พบ (ความกว้างวัดจาก export โ
   | Analytics | OFF (เทา) | Helps us understand which pages and solutions visitors use, so we can improve the website. | (2) |
   | Marketing | OFF (เทา) | Measures our campaigns and shows relevant Eventpass ads on other websites and social media. | (2) |
 - ปุ่ม: `Reject all`, `Accept all` (outline), `Save my choices` (gradient primary)
-- Toggle states component: off (เทา) / on (gradient) / always-on (ส้มอ่อน)
+- Toggle states component: off (เทา knob ซ้าย) / on (gradient ส้ม→ฟ้า→เขียว knob ขวา) / always-on (ส้มอ่อน knob ขวา)
+- ข้อความ title/intro/หมวด/คำอธิบาย/`Show cookies (n)`/ปุ่ม ตรวจที่ full zoom แล้ว **เหมือนกันทั้ง Desktop, Tablet, Mobile** (ต่างเพียงการตัดบรรทัด) · ไม่มีดีไซน์ state ขยายของ `Show cookies` ในทุก viewport
 
 ### อื่นๆ
 - TOC anchors 10 รายการ → เลื่อนไป section; มี active state
@@ -83,12 +85,15 @@ Frames ที่พบ (ความกว้างวัดจาก export โ
 ## ความต่างระหว่าง Desktop / Tablet / Mobile
 | ส่วน | Desktop | Tablet | Mobile |
 |---|---|---|---|
-| Header | เมนูเต็ม + EN/TH + Get in Touch | EN/TH + Get in Touch + hamburger (อ่านจาก thumbnail) | โลโก้ + hamburger |
-| TOC | Sidebar `ON THIS PAGE` | Accordion `On this page` | Accordion `On this page ˅` |
-| ตาราง Section 3/4 | ตารางหลายคอลัมน์ | ตารางหลายคอลัมน์ | เปลี่ยนเป็นการ์ดซ้อน (label/value) ต่อแถว |
-| Footer | 4 คอลัมน์ | จัดกลาง/เรียงใหม่ | เรียงแนวตั้ง |
-| Cookie settings | Modal กลางจอ + overlay | Modal กลางจอ | Bottom sheet (มี drag handle) ปุ่ม `Save my choices` เต็มกว้างด้านบน, Reject/Accept แถวล่าง, footer ปุ่ม sticky เนื้อหา scroll |
-| Banner | แถวเดียว ไอคอนซ้าย ปุ่มขวา | หัวเรื่อง+ไอคอนบน เนื้อหา ปุ่มล่างขวา | ปุ่ม 2+1 แถว |
+| Browser chrome ในดีไซน์ | ไม่มี | iPad Safari (9:41 AM Mon Jul 06, URL `eventthai.com`) | iPhone (9:41, URL `eventthai.com`) |
+| Header | โลโก้ + เมนูเต็ม (Home, About Us, Solution for Event ˅, Contact Us) + EN/TH + Get in Touch | โลโก้ + `EN │ TH` + ปุ่ม `Get in Touch` + hamburger ☰ (ไม่มีเมนูข้อความ) | โลโก้ + hamburger ☰ เท่านั้น (ไม่มี EN/TH, Get in Touch) |
+| Hero | breadcrumb/H1/คำโปรย/Last updated จัดกลาง | เหมือน Desktop จัดกลาง | เหมือนกัน คำโปรยตัด 3 บรรทัด |
+| TOC | Sidebar ซ้าย `ON THIS PAGE` (active = Who we are) | Accordion กรอบเต็มกว้าง `On this page` + chevron ˅ (ปิดอยู่) อยู่ก่อน section 1 | เหมือน Tablet |
+| ตาราง Section 3/4 | ตารางหลายคอลัมน์ | ตารางหลายคอลัมน์ (header แถวเทา, ข้อความตัดบรรทัด เช่น `Google Analytics 4`) | การ์ดพื้นเทาต่อแถว: ชื่อตัวหนา + คู่ label/value (S3: `What it does`, `Consent`; S4: `Provider`, `Category`, `Purpose`, `Expires`) |
+| กล่อง CTA Section 6 | ข้อความซ้าย ปุ่ม `Cookie Settings` ขวา | ข้อความซ้าย ปุ่มขวา | ปุ่ม `Cookie Settings` เต็มกว้างใต้ข้อความ |
+| Footer | โลโก้+บริษัท+ที่อยู่ซ้าย, คอลัมน์ Service/About/Company ขวา | โลโก้+ `Eventthai Co., Ltd.`+ที่อยู่ จัดกลาง, 3 คอลัมน์ Service/About/Company เรียงแถวเดียว, ลิงก์ล่าง + © จัดกลาง | ชิดซ้าย: Service คอลัมน์เดียว แล้ว About + Company 2 คอลัมน์, ลิงก์ล่าง + © ชิดซ้าย |
+| Cookie settings | Modal กลางจอ + overlay เทา; ปุ่ม Reject/Accept ซ้าย, Save ขวา | Modal กลางจอ + overlay (เหมือน Desktop) | Bottom sheet (drag handle) ; footer ปุ่ม sticky: `Save my choices` เต็มกว้างบน, `Reject all` + `Accept all` แถวล่าง; เนื้อหา scroll (คำอธิบาย Marketing ถูกบังใต้ sticky footer) |
+| Banner | แถวเดียว: ไอคอนซ้าย, title+body+ลิงก์กลาง, ปุ่ม 3 ปุ่มขวา | ไอคอน+title บรรทัดบน, body, ลิงก์, ปุ่ม 3 ปุ่มชิดขวาแถวล่าง | ไอคอน+title, body, ลิงก์, `Reject all`+`Accept all` แถวบน, `Cookie Settings` เต็มกว้างแถวล่าง |
 
 ## Dev Notes / กติกาที่ระบุในดีไซน์
 - ไม่พบ annotation/Dev note เป็นข้อความแยกในภาพ กติกาต่อไปนี้มาจากเนื้อหาในดีไซน์:
@@ -123,13 +128,18 @@ Frames ที่พบ (ความกว้างวัดจาก export โ
 - [automate] สลับ TH แล้ว banner แสดงข้อความไทย `เราใส่ใจความเป็นส่วนตัวของคุณ` และปุ่ม `ตั้งค่าคุกกี้` / `ปฏิเสธทั้งหมด` / `ยอมรับทั้งหมด`
 - [automate] Mobile: ลำดับปุ่ม banner (Reject/Accept แถวบน, Cookie Settings เต็มกว้าง) และ settings เป็น bottom sheet ปุ่ม sticky
 - [automate] cookie_consent มีอายุ ~12 เดือน
+- [automate] Tablet: header แสดง `EN | TH`, `Get in Touch`, hamburger และไม่แสดงเมนูข้อความ; Mobile: แสดงเฉพาะโลโก้ + hamburger
+- [automate] Mobile: Section 3 การ์ดมี label `What it does`/`Consent`; Section 4 การ์ดมี label `Provider`/`Category`/`Purpose`/`Expires` ครบ 7 ใบ
+- [automate] ข้อความ modal (title, intro, คำอธิบาย 4 หมวด, `Show cookies (1)/(2)/(2)/(2)`, ปุ่ม 3 ปุ่ม) ตรงกันทุก viewport
 - [manual] เปลี่ยน consent ภายหลังแล้วคุกกี้ที่ถูกถอนถูกลบจริง และ tag หยุดยิง
 - [manual] ตรวจเนื้อหาข้อกฎหมายกับทีม Legal/DPO และเวอร์ชันภาษาไทยของหน้า policy
 - [manual] Banner ไม่บังปุ่ม live chat / CTA สำคัญ และ keyboard ใช้งานได้ครบ
+- [manual] Mobile bottom sheet: scroll เห็นคำอธิบาย Marketing และ `Show cookies (2)` ครบ ไม่ถูก sticky footer บัง
 - [visual] H1 gradient, เส้นโค้ง header, แถบ active TOC, gradient ปุ่ม, toggle 3 สถานะ
 - [visual] Snapshot หน้า policy / banner / modal ทั้ง 3 viewport ทั้ง EN/TH
+- [visual] Footer layout: Tablet จัดกลาง 3 คอลัมน์ / Mobile ชิดซ้าย Service เดี่ยว + About/Company 2 คอลัมน์
 
-รวม 29 checks (automate 24, manual 3, visual 2)
+รวม 34 checks (automate 27, manual 4, visual 3)
 
 ## คำถาม/จุดไม่ชัดเจน
 1. Section 3 คอลัมน์ Consent เขียน “Required” สำหรับ Functional/Analytics/Marketing — หมายถึง “ต้องขอความยินยอม” ใช่ไหม? คำนี้อาจสื่อผิดว่า “จำเป็น” ควรใช้ “Consent required”/“Opt-in”
@@ -142,3 +152,12 @@ Frames ที่พบ (ความกว้างวัดจาก export โ
 8. “Show cookies (n)” ขยายแล้วแสดงอะไร (ไม่มีดีไซน์ state ขยาย); Strictly necessary (1) แต่ Functional (2) ขณะที่ตารางมี Necessary 1, Functional 2, Analytics 2, Marketing 2 — สอดคล้อง ✓ แต่ลำดับ/รูปแบบไม่ระบุ
 9. Footer “Term and Conditions” (ไม่มี s) — ตั้งใจหรือพิมพ์ผิด?
 10. TOC บน Tablet/Mobile มี sticky หรือไม่; เบอร์โทร/อีเมลเป็นลิงก์ tel:/mailto: หรือไม่
+11. Mobile header ไม่มีตัวสลับ EN/TH และ `Get in Touch` — อยู่ในเมนู hamburger หรือไม่? (ไม่มีดีไซน์เมนูที่เปิด)
+12. Banner ไม่มีปุ่ม `✕` ปิด ทุก viewport — ยืนยันว่าต้องเลือก Accept/Reject/Settings เท่านั้นใช่หรือไม่ (ข้อ 5 ส่วน `✕` ใช้กับ modal เท่านั้น)
+
+## บันทึกการปรับปรุง (2026-12-01)
+- อ่านใหม่ที่ full zoom (`tmp/cookies-policy/refine/`): หน้า Tablet ทั้งหน้า (tab0–tab5), หน้า Mobile ทั้งหน้า (mob0–mob7), Cookie settings modal Desktop/Tablet, bottom sheet Mobile, toggle states, banner variants 3 แบบ, banner บน Home Tablet/Mobile EN/TH
+- ยืนยันข้อความ consent UI ทั้งหมด (banner EN/TH, modal, หมวด/คำอธิบาย, toggle Functional=ON / Analytics, Marketing=OFF / Strictly necessary=Always on) ตรงกับสเปกเดิม — ไม่มีข้อความผิด
+- แก้ไข/เติม: ตาราง “ความต่าง Desktop/Tablet/Mobile” (header Tablet ยืนยันแล้ว ลบ “(อ่านจาก thumbnail)”, Mobile ไม่มี EN/TH/Get in Touch, browser chrome, CTA Section 6, footer layout จริง, label การ์ด Mobile, ตำแหน่งปุ่ม modal); รายละเอียด banner ปุ่ม/ไอคอน; toggle knob
+- คำถามที่ตอบแล้ว: ไม่มีการลบ (ข้อ 8 ยืนยันเพิ่มว่าไม่มี state ขยายทุก viewport) · คำถามใหม่: ข้อ 11 (Mobile header ไม่มี EN/TH/Get in Touch), ข้อ 12 (Banner ไม่มีปุ่มปิด)
+- Checks ใหม่ 5 รายการ → รวม 34 (automate 27, manual 4, visual 3)

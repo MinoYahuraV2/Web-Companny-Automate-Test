@@ -9,7 +9,7 @@
   - Dev Notes · Contact Us (การ์ด 01–07) ด้านซ้ายของ Desktop
   - ภาพ dropdown ตัวเลือก "Your Interest" (แยกใต้ Desktop frame)
 - ความกว้างอ้างอิงจาก Dev Notes 02 (Desktop 1512 · Tablet 834 · Mobile 390)
-- วิธีอ่าน: Desktop และ Dev Notes อ่านจาก tile ซูมทั้งหมด; Tablet อ่านละเอียดเฉพาะส่วน Company info + ฟอร์ม; Mobile อ่านละเอียดส่วนบน ส่วนฟอร์ม/footer ของ Mobile และ Tablet ส่วนที่เหลืออ่านจากภาพ overview (ความละเอียดต่ำ)
+- วิธีอ่าน: Desktop และ Dev Notes อ่านจาก tile ซูมทั้งหมด; ฟอร์มและ footer ของ Mobile และ Tablet อ่านซ้ำจาก tile ความละเอียดเต็ม (`tmp/contact-us/refine/`) เมื่อ 2026-12-01
 
 ## โครงสร้างหน้า
 1. **Navbar (sticky top)** — โลโก้ `EVENTPASS GROUP` / `PASSION FOR EVENTS`; เมนู `Home`, `About Us`, `Solution for Event` (มี chevron ˅), `Contact Us` (active, สีไล่ระดับ); `EN | TH` (EN active สีไล่ระดับ); ปุ่ม `Get in Touch` (gradient ส้ม→เขียวมิ้นต์) ขอบล่าง navbar เป็นเส้นโค้งสีไล่ระดับ
@@ -25,7 +25,7 @@
 5. **Get in Touch form** (การ์ดขาวมุมมน, คอลัมน์ขวาบน Desktop)
    - หัวข้อ `Get in Touch` + คำอธิบาย "We bring together creativity, technology, media, and innovation to create meaningful experiences, connect people, and empower businesses through a complete ecosystem of solutions."
    - ฟิลด์ (ดูหัวข้อถัดไป) + ปุ่ม `SEND MESSAGE` (gradient เต็มความกว้าง)
-6. **Footer** — โลโก้; `Eventthai Co., Ltd.` + ที่อยู่; คอลัมน์ `Service`: Eventpass Platform / Eventpass Service / Eventpass Media / Eventpass Tech; `About`: Eventpass Group / Leadership / Milestones; `Company`: Contact Us / Careers; เส้นคั่นสีไล่ระดับ; `Cookies Policy | Term and Conditions | Privacy Policy`; `© 2026 Eventthai. All Rights Reserved.`
+6. **Footer** — โลโก้; `Eventthai Co., Ltd.` + ที่อยู่; คอลัมน์ `Service`: Desktop เรียง Eventpass Platform / Eventpass Service / Eventpass Media / Eventpass Tech แต่ Tablet และ Mobile เรียง Eventpass Platform / Eventpass Media / Eventpass Service / Eventpass Tech; `About`: Eventpass Group / Leadership / Milestones; `Company`: Contact Us / Careers; หัวคอลัมน์เป็นสีไล่ระดับ; เส้นคั่นสีไล่ระดับ; `Cookies Policy | Term and Conditions | Privacy Policy`; `© 2026 Eventthai. All Rights Reserved.` (`Eventthai` ตัวหนา)
 7. **Floating Chat Button** — ปุ่มกลมสีส้มไอคอนแชท ลอยมุมขวาล่าง (ในดีไซน์วางอยู่มุมขวาบนของส่วน Intro)
 
 ### ปลายทางลิงก์ (จาก Dev Notes)
@@ -61,6 +61,7 @@
 | `Your Interest` | * | `Select an option` | select, ไม่ preselect; Mobile เปิดเป็น bottom sheet |
 | `Your Message` | – | `Your message...` | textarea |
 
+ทั้ง 3 breakpoint ใช้ label / placeholder / required mark (* สีแดง) ชุดเดียวกัน ไม่มี helper text หรือ error text ในดีไซน์ ปุ่ม `SEND MESSAGE` เป็นตัวพิมพ์ใหญ่ gradient ส้ม→ฟ้า→เขียวมิ้นต์ เต็มความกว้างของการ์ดทุก breakpoint
 ตัวเลือก Your Interest (5 ตัว เหมือนหน้า Home; ชื่อ + คำอธิบาย):
 1. `Platform for Event` — Eventpass App, eventmate, EventConnex
 2. `Service for Event` — Business Matching, Registration & Ticketing, Event Tools, Event Promotion
@@ -82,8 +83,8 @@
 | Navbar | เมนูเต็ม + EN\|TH + Get in Touch | โลโก้ + EN\|TH + Get in Touch + ☰ | โลโก้ + ☰ เท่านั้น |
 | Hero | 1512×679 | 834×375 | 390×206 |
 | Company info + Map | 2 คอลัมน์: (หัวข้อ+แผนที่+ที่อยู่) ซ้าย / ฟอร์ม ขวา | แผนที่อยู่ข้างที่อยู่ ฟอร์มอยู่ด้านล่างเต็มความกว้าง | เรียงแนวตั้ง: หัวข้อ → แผนที่ → ที่อยู่ → ฟอร์ม |
-| ฟอร์ม | 1 คอลัมน์ทุกฟิลด์ | Name+Email และ Phone+Interest แถวเดียวกัน 2 คอลัมน์; Message เต็มแถว | 1 คอลัมน์; Your Interest เปิดเป็น bottom sheet |
-| Footer | โลโก้/ที่อยู่ซ้าย + 3 คอลัมน์ลิงก์ | โลโก้/ที่อยู่กึ่งกลาง + 3 คอลัมน์ลิงก์ด้านล่าง, legal กึ่งกลาง | โลโก้/ที่อยู่ → Service → About + Company (2 คอลัมน์) → legal → © (อ่านจาก overview) |
+| ฟอร์ม | 1 คอลัมน์ ลำดับ Name → Company Email → Phone → Your Interest → Your Message → SEND MESSAGE | grid 2 คอลัมน์: แถว 1 Name (ซ้าย) + Company Email (ขวา), แถว 2 Phone (ซ้าย) + Your Interest (ขวา), Your Message และปุ่มเต็มแถว — ลำดับ DOM/Tab ที่คาดไว้: Name → Company Email → Phone → Your Interest (ยืนยันกับ dev); คำอธิบายใต้หัวข้อยาว 3 บรรทัด | 1 คอลัมน์ ลำดับเดียวกับ Desktop; Your Interest เปิดเป็น bottom sheet; ชุดฟิลด์/label/placeholder เหมือนกันทุก breakpoint |
+| Footer | โลโก้/บริษัท/ที่อยู่ชิดซ้าย + 3 คอลัมน์ลิงก์ (Service ลำดับ Platform/Service/Media/Tech) ด้านขวา; legal + © ชิดซ้าย | โลโก้ + `Eventthai Co., Ltd.` + ที่อยู่ (บรรทัดเดียว) กึ่งกลาง → 3 คอลัมน์ Service / About / Company (Service ลำดับ Platform/Media/Service/Tech) → เส้นคั่น → legal กึ่งกลาง → © กึ่งกลาง | โลโก้ → `Eventthai Co., Ltd.` → ที่อยู่ (2 บรรทัด) ชิดซ้าย → Service เต็มแถว (Platform/Media/Service/Tech) → About + Company 2 คอลัมน์ → เส้นคั่น → legal 1 แถวชิดซ้าย → © ชิดซ้าย |
 | Chat | กล่องแชทเหนือปุ่ม | กล่องแชทเหนือปุ่ม | แชทเต็มจอ |
 
 ## Dev Notes / กติกาที่ระบุในดีไซน์
@@ -122,10 +123,13 @@
 - [automate] Footer: ลิงก์ทุกตัวไปปลายทางตามตาราง; Leadership/Milestones ไปยัง anchor บน About Us; Careers ตามที่ตัดสินใจ (TBD)
 - [automate] Chat button มองเห็นมุมขวาล่าง; เปิด/ปิดได้; Mobile เปิดเต็มจอ
 - [automate] keyboard: Tab ผ่านฟิลด์ตามลำดับ, label ผูกกับ input (`getByLabel`)
+- [automate] ฟอร์มทั้ง 3 viewport มี label/placeholder/required mark ชุดเดียวกัน (`Name *`/`Your name`, `Company Email *`/`Your company email`, `Phone`/`+66`+`Your phone`, `Your Interest *`/`Select an option`, `Your Message`/`Your message...`) และปุ่ม `SEND MESSAGE`
+- [automate] Footer คอลัมน์ Service: Desktop เรียง Platform → Service → Media → Tech; Tablet/Mobile เรียง Platform → Media → Service → Tech (ตามดีไซน์ ปัจจุบัน — รอยืนยันคำถามข้อ 10)
 - [manual] กด tel: บนมือถือจริงเปิดแอปโทร; mailto: เปิดแอปอีเมล
 - [manual] หมุดแผนที่ชี้ตำแหน่งสำนักงานถูกต้อง
 - [manual] การส่งจริงบน staging ถึงปลายทาง (อีเมล/CRM) — เฉพาะเมื่อได้รับอนุญาต
 - [visual] หัวข้อ/เส้นคั่น 120px/ปุ่ม gradient ตรงดีไซน์; layout 3 breakpoint (screenshot comparison)
+- [visual] Footer layout: Desktop ชิดซ้าย+3 คอลัมน์ขวา, Tablet กึ่งกลาง+3 คอลัมน์, Mobile ชิดซ้าย Service เต็มแถว + About/Company 2 คอลัมน์
 
 ## คำถาม/จุดไม่ชัดเจน
 1. สถานะ Error / Loading / Success ไม่มีภาพในดีไซน์ — ข้อความ validation (เช่น required, email ผิดรูปแบบ) และหน้าตา Success (inline, toast, modal? reset ฟอร์มหรือไม่) คืออะไร?
@@ -137,4 +141,15 @@
 7. Careers ยังไม่มีหน้า (TBD) — ระหว่างนี้ซ่อน/disable หรือลิงก์ `#`?
 8. ฟอร์มบนหน้านี้กับ Modal "Get in touch" ใช้ component/endpoint เดียวกันหรือไม่?
 9. ตำแหน่ง Chat button ในดีไซน์ Desktop อยู่ใต้ hero ด้านขวา แต่ Dev Note ระบุมุมขวาล่าง — ยึด Dev Note (fixed bottom-right) ใช่หรือไม่?
-10. รายละเอียดฟอร์ม/footer บน Mobile และส่วนล่าง Tablet อ่านจาก overview ความละเอียดต่ำ — ควรตรวจซ้ำกับ Figma ต้นฉบับ
+10. ลำดับลิงก์คอลัมน์ Service ใน footer ต่างกัน: Desktop = Eventpass Platform / Service / Media / Tech แต่ Tablet/Mobile = Platform / Media / Service / Tech — ตั้งใจหรือไม่ ควรใช้ลำดับใด?
+11. Tablet ฟอร์ม 2 คอลัมน์ (Name | Company Email, Phone | Your Interest) — ลำดับ Tab/DOM ควรเป็นแถว (Name → Email → Phone → Interest) เหมือน Desktop/Mobile ใช่หรือไม่?
+
+
+## บันทึกการปรับปรุง (2026-12-01)
+- อ่านซ้ำที่ความละเอียดเต็ม: ฟอร์ม Get in Touch + footer ของ Mobile, ส่วนล่างของ Tablet (ฟอร์ม + footer), ฟอร์มและคอลัมน์ footer ของ Desktop (เทียบรายการฟิลด์) — tile อยู่ที่ `tmp/contact-us/refine/`
+- ยืนยัน: ฟิลด์ 5 ตัว, label, placeholder, required mark (*) และปุ่ม `SEND MESSAGE` เหมือนกันทั้ง 3 breakpoint; ไม่มี helper/error text ในดีไซน์
+- ยืนยัน Tablet grid 2 คอลัมน์ (Name|Company Email, Phone|Your Interest; Message + ปุ่มเต็มแถว)
+- แก้ไข: ลำดับลิงก์คอลัมน์ Service ใน footer Tablet/Mobile เป็น Platform / Media / Service / Tech (ต่างจาก Desktop); ระบุ layout footer แต่ละ breakpoint ละเอียด (การจัดชิด, ที่อยู่ 1/2 บรรทัด, About+Company 2 คอลัมน์บน Mobile); ลบหมายเหตุ "(อ่านจาก overview)"
+- คำถามที่ตอบแล้ว/ลบ: ข้อ 10 เดิม "รายละเอียดฟอร์ม/footer บน Mobile และส่วนล่าง Tablet อ่านจาก overview ความละเอียดต่ำ — ควรตรวจซ้ำกับ Figma ต้นฉบับ"
+- คำถามใหม่: ข้อ 10 (ลำดับ Service ใน footer ต่างกันระหว่าง Desktop กับ Tablet/Mobile) และข้อ 11 (ลำดับ Tab/DOM ของฟอร์ม 2 คอลัมน์บน Tablet)
+- เพิ่มเช็ก 3 ข้อ (2 automate, 1 visual) → รวม 33 ข้อ: [automate] 28 · [manual] 3 · [visual] 2

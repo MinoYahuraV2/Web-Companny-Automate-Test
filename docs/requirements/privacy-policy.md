@@ -67,8 +67,11 @@
 - **TOC**: Desktop = sidebar ซ้าย "ON THIS PAGE" (ตัวพิมพ์ใหญ่) แบบ list มี active state; Tablet/Mobile = กล่อง accordion "On this page" พร้อม chevron เหนือเนื้อหา
 - **Layout เนื้อหา**: Desktop 2 คอลัมน์ (TOC + content); Tablet/Mobile คอลัมน์เดียว
 - **Callout DPO**: Desktop/Tablet ข้อความซ้าย ปุ่มขวา; Mobile ปุ่ม "Contact DPO" เต็มความกว้างใต้ข้อความ
-- **Footer**: Desktop โลโก้ซ้าย + 3 คอลัมน์; Tablet โลโก้/ชื่อบริษัท/ที่อยู่จัดกลาง + 3 คอลัมน์ด้านล่าง, ลิงก์ล่างจัดกลาง; Mobile ซ้อนแนวตั้ง: Service เต็มแถว, About + Company 2 คอลัมน์
-- **ลำดับ Service ใน footer ต่างกัน**: Desktop = Platform, Service, Media, Tech; Tablet/Mobile = Platform, Media, Service, Tech
+- **Footer**: Desktop โลโก้ซ้าย + 3 คอลัมน์; Tablet โลโก้ + "Eventthai Co., Ltd." + ที่อยู่ "47/313 Popular Road, Ban Mai Subdistrict, Pak Kret District, Nonthaburi 11120" จัดกึ่งกลาง ตามด้วย 3 คอลัมน์ Service / About / Company (ชิดซ้ายในแต่ละคอลัมน์) เส้น gradient เต็มความกว้าง แล้วลิงก์ "Cookies Policy | Term and Conditions | Privacy Policy" และ "© 2026 Eventthai. All Rights Reserved." จัดกึ่งกลาง; Mobile ทุกอย่างชิดซ้าย ซ้อนแนวตั้ง: โลโก้ → ชื่อบริษัท → ที่อยู่ (ขึ้นบรรทัดใหม่) → Service เต็มแถว → About + Company 2 คอลัมน์ → เส้น gradient → ลิงก์ล่าง (ชิดซ้าย แถวเดียว) → copyright
+- **ลำดับ Service ใน footer ต่างกัน** (ยืนยันจากการอ่านความละเอียดเต็ม): Desktop = Eventpass Platform, Eventpass Service, Eventpass Media, Eventpass Tech; Tablet และ Mobile = Eventpass Platform, Eventpass Media, Eventpass Service, Eventpass Tech
+- **Heading เนื้อหา**: Tablet และ Mobile มี H2 1–12 และ H3 5.1/5.2/5.3/6.1/6.2 ข้อความและลำดับตรงกับ Desktop ทุกตัว; เนื้อหา bullet/ย่อหน้าตรงกันทุก breakpoint (ต่างเพียงการตัดบรรทัด)
+- **TOC Tablet/Mobile**: กล่อง "On this page" + chevron ▾ อยู่ใต้ hero ก่อนย่อหน้านำ แสดงในสถานะยุบ (ไม่มีรายการ TOC ให้เห็น) ไม่มี anchor UI อื่น (ไม่มีปุ่ม back-to-top, ไม่มี accordion ใน section เนื้อหา)
+- **การ์ด Contact (Mobile)**: ชื่อบริษัท ที่อยู่ และ "Data Protection Officer:" / "dpo@eventthai.com" ตัดขึ้นบรรทัดใหม่ตามความกว้าง (ข้อความเหมือนกัน)
 
 ## Dev Notes / กติกาที่ระบุในดีไซน์
 - ไม่พบ annotation/dev note ในไฟล์ export
@@ -102,16 +105,28 @@
 - [manual] ตรวจเนื้อหากฎหมายทั้งหมดกับต้นฉบับจากฝ่ายกฎหมาย (ทั้ง EN และ TH)
 - [manual] ตรวจความสอดคล้องที่อยู่ระหว่างการ์ด Contact กับ footer
 - [manual] ตรวจพฤติกรรม sticky ของ TOC/header ขณะ scroll
+- [automate] Tablet (834) และ Mobile (390): ข้อความและลำดับ H2 1–12 และ H3 5.1–6.2 ตรงกับ Desktop ทุกตัว
+- [automate] Footer Service เรียงตาม breakpoint: Desktop = Platform, Service, Media, Tech; Tablet/Mobile = Platform, Media, Service, Tech (หรือตามคำตอบคำถามข้อ 3)
+- [automate] Tablet/Mobile: accordion "On this page" ยุบเป็นค่าเริ่มต้นตอนโหลดหน้า (aria-expanded="false")
 
-รวม 27 รายการ (automate 21, visual 3, manual 3)
+รวม 30 รายการ (automate 24, visual 3, manual 3)
 
 ## คำถาม/จุดไม่ชัดเจน
 1. ปุ่ม "Contact DPO" ไปที่ใด (mailto:dpo@eventthai.com, ฟอร์ม Get in Touch หรือหน้า Contact Us)? และอีเมลในการ์ดเป็นลิงก์ mailto หรือไม่?
 2. ที่อยู่ไม่ตรงกัน: การ์ด Contact = "47/313 Kaitak Building, 5th Floor, Popular Road, Ban Mai, Pak Kret, Nonthaburi 11120, Thailand" แต่ footer = "47/313 Popular Road, Ban Mai Subdistrict, Pak Kret District, Nonthaburi 11120" — ใช้แบบใด?
-3. ลำดับลิงก์ Service ใน footer ต่างกัน (Desktop: Platform, Service, Media, Tech / Tablet-Mobile: Platform, Media, Service, Tech) — ตั้งใจหรือผิดพลาด?
+3. ลำดับลิงก์ Service ใน footer ต่างกัน (Desktop: Platform, Service, Media, Tech / Tablet-Mobile: Platform, Media, Service, Tech; ยืนยันแล้วที่ความละเอียดเต็ม) — ตั้งใจหรือผิดพลาด?
 4. ไม่มีเวอร์ชันภาษาไทย (TH) ในดีไซน์ — เนื้อหา TH และ URL เป็นอย่างไร?
 5. TOC: active state อัปเดตตาม scroll หรือไม่, sidebar เป็น sticky หรือไม่, accordion บน Tablet/Mobile ยุบอัตโนมัติหลังเลือกหรือไม่ (ไม่มีสถานะขยายในดีไซน์)
 6. Mobile ไม่แสดง EN|TH และ Get in Touch — อยู่ในเมนู hamburger หรือไม่? (ไม่มีดีไซน์เมนูเปิด)
 7. ชื่อลิงก์ "Term and Conditions" (ไม่ใช่ "Terms and Conditions") — ใช้ตามนี้หรือแก้ไข?
 8. วันที่ "Last updated" เป็นค่าคงที่หรือมาจาก CMS? และ URL ของหน้า (เช่น /privacy-policy) ยังไม่ระบุ
 9. ความกว้าง frame (1512/834/390) วัดจากพิกเซลไฟล์ export โดยสันนิษฐาน scale 1x — ต้องยืนยันใน Figma
+
+## บันทึกการปรับปรุง (2026-12-01)
+- อ่านซ้ำที่ความละเอียดเต็ม: เนื้อหากลางของ Tablet (ย่อหน้านำ → section 12) และ Mobile ทั้งหมด, accordion "On this page", Tablet footer และ Mobile footer (tiles ใน tmp/privacy-policy/refine/)
+- ยืนยัน: H2 1–12 และ H3 5.1/5.2/5.3/6.1/6.2 ของ Tablet/Mobile ตรงกับ Desktop ทุกตัวทั้งข้อความและลำดับ; เนื้อหา bullet ตรงกัน
+- ยืนยัน: Tablet/Mobile มีเพียง accordion "On this page" (สถานะยุบ) เป็น TOC ไม่มี anchor UI หรือ accordion อื่น
+- ยืนยัน/ขยายรายละเอียด: ลำดับ Service footer Tablet/Mobile = Platform, Media, Service, Tech; layout footer Tablet (จัดกลาง + 3 คอลัมน์) และ Mobile (ชิดซ้าย, Service เต็มแถว, About+Company 2 คอลัมน์)
+- คำถาม: ไม่มีข้อที่ถูกปิด; ข้อ 3 เพิ่มหมายเหตุว่ายืนยันแล้ว; ไม่มีคำถามใหม่
+- เพิ่ม check 3 รายการ (automate) — รวม 30 รายการ: automate 24, manual 3, visual 3
+
