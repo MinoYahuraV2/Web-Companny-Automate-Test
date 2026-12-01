@@ -1,0 +1,25 @@
+# Secrets
+.env
+*.local.env
+
+# Test run results
+reports/*
+!reports/.gitkeep
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# ภาพ Figma (ไม่เก็บใน git ดู README.md หัวข้อ ภาพ Figma)
+figma/
+
+# Node
+node_modules/
+
+# Python (เผื่อสคริปต์ช่วย)
+__pycache__/
+
+# Editor / OS
+.kiro/
+.vscode/
+Thumbs.db
