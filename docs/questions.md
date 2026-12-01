@@ -1,6 +1,7 @@
 # คำถามถึง dev / ทีม
 
-รูปแบบ: หนึ่งหัวข้อต่อหนึ่งคำถาม ระบุหน้า, ที่มา (ไฟล์ Figma / รหัสเคส), สถานะ (รอตอบ / ตอบแล้ว) และคำตอบ
+รูปแบบ: หนึ่งหัวข้อต่อหนึ่งคำถาม ระบุหน้า, ที่มา (ไฟล์ Figma / รหัสเคส / spec), สถานะ (รอตอบ / ตอบแล้ว) และคำตอบ
+Q-004 เป็นต้นไปรวบรวมจาก `docs/requirements/*.md` หัวข้อ "คำถาม/จุดไม่ชัดเจน" (QA+BA, 2026-12-01) คำถามที่หลายหน้าถามซ้ำถูกรวมเป็นข้อเดียวและระบุหน้าที่มา
 
 ## ทั่วไป
 ### Q-001 URL ของเว็บที่ใช้ทดสอบ
@@ -13,6 +14,7 @@
 - ถามใคร: dev
 - สถานะ: รอตอบ
 - คำถาม: path ของหน้า About Us, Get in Touch, Contact Us, Chat AI, Cookies / Privacy / Terms (Figma ระบุแค่ /solutions/platform|service|media|tech)
+- หมายเหตุ (QA+BA): ส่วนที่เกี่ยวข้องรวมไว้ที่ Q-005 (ปลายทางลิงก์ทั้งหมด) และ Q-009 (Get in Touch มี URL หรือไม่)
 
 ## Menu
 ### Q-003 ดอกจันใน "Register and Ticketing Solution *"
@@ -20,19 +22,118 @@
 - สถานะ: รอตอบ
 - ที่มา: `figma/menu.png` ตาราง Link map
 - คำถาม: ดอกจันแสดงบนเว็บจริงหรือเป็นหมายเหตุใน Figma
+- เพิ่มเติม (menu.md ข้อ 1): label ในเมนูคือ "Register" ขณะ anchor คือ `#registration-ticketing` — ยืนยันข้อความ label ที่ถูกต้อง
+
+---
+
+## ทั่วไป / ทั้งเว็บ
+
+| รหัส | หน้า | คำถาม | ทำไมต้องรู้ (ผลต่อการทดสอบ) | สถานะ |
+|---|---|---|---|---|
+| Q-004 | Cookies Policy, Terms, Privacy, (การ์ด cookie ใน Figma) | โดเมนจริงคืออะไร? การ์ด cookie / mobile URL bar ใน Figma แสดง `eventthai.com` แต่เนื้อหาใช้ `eventpass.co`; อีเมล `info@eventpass.co` vs `dpo@eventthai.com` — ใช้โดเมน/อีเมลใด | กำหนด BASE_URL, ตรวจลิงก์ภายใน/ภายนอก, ค่า expected ของอีเมลใน legal pages | รอตอบ |
+| Q-005 | Menu, Home, 404, Terms, Privacy | ปลายทาง (URL) ของ Home, โลโก้, About Us, Contact Us, CONTACT US (404), chip EVP 4 อัน, ลิงก์ footer และ policy pages (เช่น /privacy-policy, /terms-and-conditions) | assert `href` และ navigation ทุกลิงก์; เช็ก "ลิงก์ภายในไม่ 404" ทำไม่ได้ถ้าไม่รู้ route | รอตอบ |
+| Q-006 | Menu, Privacy, Cookies, Get in Touch, 404, Solutions ×4, Contact Us | การสลับภาษา EN/TH ทำงานอย่างไร (URL prefix เช่น `/th/`, cookie, หรือ state)? ทุกหน้ามีเวอร์ชัน TH หรือไม่ (ดีไซน์ไม่มี TH ของ 404, legal, Get in Touch, Solutions) และข้อความ TH จริงคืออะไร | ต้องรู้เพื่อเขียนเคสสลับภาษา, ค่า expected ข้อความ TH และจำนวนชุดเคส (×2 ภาษา) | รอตอบ |
+| Q-007 | Menu, 404, Cookies, Privacy, Chat AI, Terms | Figma frame 1512 / 834 / 390 คือ breakpoint จริงหรือไม่ (ค่าวัดจาก export ที่ 1x; Chat AI วัดได้ ≈1516/836/396)? ช่วง px ของ Desktop/Tablet/Mobile คืออะไร (หรือ 1440/768/375?) | กำหนด viewport ของ Playwright projects และเคสขอบ breakpoint | รอตอบ |
+| Q-008 | ทั้งเว็บ (Kiro พบระหว่างทำ automation) | ทุกหน้าต้องมี `<meta name="viewport" content="width=device-width, initial-scale=1">` ใช่หรือไม่? หากไม่มี mobile จะแสดงเป็น desktop ย่อขนาด | เป็น cross-cutting check ทุกหน้า; ถ้าไม่มี ผลทดสอบ mobile/tablet ทั้งหมดไม่มีความหมาย | รอตอบ |
+| Q-009 | Get in Touch, Home, Contact Us, Solutions ×4, Chat AI | Get in Touch เป็น popup modal (Desktop/Tablet) / bottom sheet (Mobile) ไม่ใช่หน้า — ยืนยันจุดเปิด (nav, ปุ่มในหน้า, 404, Chat AI "Demo Form", CTA ต่าง ๆ) และมี URL/hash ของตัวเองหรือไม่ (deep link ได้ไหม)? ฟอร์ม inline บน Home/Contact/Solutions เป็น component + endpoint เดียวกับ modal หรือไม่ (preset ค่าตาม source?) | กำหนดวิธีเปิดฟอร์มในเทส, ลดเคสซ้ำถ้าเป็น component เดียวกัน | รอตอบ |
+| Q-010 | Contact Us, Get in Touch, Chat AI | ทดสอบการส่งฟอร์มจริงอย่างปลอดภัยได้อย่างไร: มี test inbox / sandbox / test mode / header ข้ามการส่งจริง หรือ mock endpoint หรือไม่? endpoint + payload + field name? มี anti-spam (reCAPTCHA/honeypot) หรือไม่ | ปัจจุบันส่งจริงเฉพาะ `ALLOW_SUBMIT=yes`; captcha จะทำให้ automate การส่งไม่ได้ | รอตอบ |
+| Q-011 | Home, Cookies Policy | Cookie consent: banner แสดงทุกหน้าหรือเฉพาะ Home? กด ✕/คลิก overlay = reject หรือไม่บันทึก? banner TH มีแค่ `ยอมรับ` (ไม่มี Reject all / Cookie Settings) ยึดแบบไหนตาม PDPA? ค่าเริ่มต้น toggle (Functional = ON ในดีไซน์) ควร OFF ทั้งหมดหรือไม่? | เคส consent ทุกหน้า, ต้องจัดการ banner ก่อนเทสอื่น (storageState) | รอตอบ |
+| Q-012 | Cookies Policy | ต้องเพิ่มลิงก์ "Cookie Settings" ใน footer หรือไม่ (เนื้อหาอ้างถึง แต่ footer ไม่มี) | เคสเปิด Cookie Settings ภายหลัง | รอตอบ |
+| Q-013 | 404, Terms, Privacy, Cookies, Solutions ×4 | ชื่อลิงก์ footer "Term and Conditions" (ไม่มี s) ไม่ตรงกับ H1 "Terms and Conditions" — แก้หรือคงไว้? | ค่า expected ข้อความลิงก์ footer ทุกหน้า | รอตอบ |
+| Q-014 | Home, 404, Privacy, Terms, Media, (Solutions) | ลำดับลิงก์ Service ใน footer: Desktop (Platform, Service, Media, Tech) vs Tablet/Mobile (Platform, Media, Service, Tech) — ตั้งใจหรือผิดพลาด? | เคส footer consistent ทุกหน้า/ทุก viewport | รอตอบ |
+| Q-015 | Privacy, Terms | ที่อยู่ไม่ตรงกัน: การ์ด Contact "47/313 Kaitak Building, 5th Floor, ..." vs footer "47/313 Popular Road, Ban Mai Subdistrict, ..." — ใช้แบบใด? | ค่า expected ที่อยู่ | รอตอบ |
+| Q-016 | Terms, Privacy, Cookies, Chat AI | เบอร์โทร/อีเมลเป็นลิงก์ `tel:` / `mailto:` หรือไม่ | assert `href` | รอตอบ |
+| Q-017 | Home, Contact Us, About Us, Solutions ×3 | Careers = TBD: ซ่อน, disabled หรือลิงก์ `#`? | เคสลิงก์ Careers / link checker ต้อง exclude หรือไม่ | รอตอบ |
+| Q-018 | 404 | ปี copyright 2026 คงที่หรือดึงปีปัจจุบัน | ค่า expected footer | รอตอบ |
+| Q-019 | 404, Menu | ไม่มี hover/focus/active state ของปุ่ม/รายการเมนูในดีไซน์ — มี spec หรือไม่ | visual/a11y check focus visible | รอตอบ |
+| Q-020 | About Us, Privacy | Mobile Navbar ไม่แสดง EN/TH และ Get in Touch — ย้ายไปอยู่ในเมนู ≡ ใช่หรือไม่ | เคส navbar mobile | รอตอบ |
+| Q-021 | Home, About, Solutions ×4 | Partner/Customer logo บน Mobile/Tablet: กริด 4×2 ไม่มีลูกศร หรือ carousel swipe (note ขัดกับดีไซน์)? tab เริ่มต้น Our Trust Customer คือ Brands หรือ tab แรก? | เคส interaction ของ section ที่ใช้ซ้ำหลายหน้า | รอตอบ |
+| Q-022 | Contact Us, Chat AI | ตำแหน่ง Chat launcher: fixed bottom-right (Dev Note) ทุกหน้าหรือตามดีไซน์ Desktop ใต้ hero? | เคส launcher ทุกหน้า | รอตอบ |
+| Q-023 | Home, Solutions ×4, Get in Touch, Contact Us | ข้อความ validation / error / loading / success ของฟอร์มไม่มีในดีไซน์ (บางหน้า) — ข้อความจริงคืออะไร และ Success เป็น inline/toast/modal, reset ฟอร์มหรือไม่ | ค่า expected ของเคส negative/positive ฟอร์มทั้งหมด | รอตอบ |
+| Q-024 | Home, Get in Touch, Chat AI, Solutions ×4 | ตัวเลือก "Your Interest" แต่ละหน้า (Home 5 ตัวเลือก?), ค่า value/key ใน payload, single vs multi-select (Service = single, Tech = multi), label "Your Interest" vs "I'm interested in", "Other" vs "Other Eventpass Solutions" | เคส dropdown และ payload | รอตอบ |
+| Q-025 | Home, Contact Us, Get in Touch | Phone: รายการ country code (นอกจาก +66), กติกา 9–10 หลักใช้ทุกประเทศหรือเฉพาะ +66, รับ 0 นำหน้า/ช่องว่างไหม | เคส validation phone | รอตอบ |
 
 ## Home
+| รหัส | หน้า | คำถาม | ทำไมต้องรู้ | สถานะ |
+|---|---|---|---|---|
+| Q-026 | Home | Mega menu, Mobile Menu, Modal Get in touch, Cookie Settings popup, กล่องแชท ไม่มีในไฟล์ Home — ยึดไฟล์ของแต่ละ component ใช่หรือไม่ | ขอบเขตเคส Home | รอตอบ |
+| Q-027 | Home | Stats: label "ดึงจาก CMS" ถูกขีดฆ่า — hardcode หรือ CMS? | assert ค่าตายตัวหรือแค่รูปแบบ | รอตอบ |
+| Q-028 | Home, Platform | Chips (Eventpass Application/Ticket/Passport/Travel) และ badge App Store / Google Play คลิกได้หรือไม่ เป็นภาพหรือ HTML | เคสลิงก์ใน banner | รอตอบ |
+| Q-029 | Home | โลโก้ลูกค้าบน Mobile ซ้ำ — placeholder หรือจริง? จำนวนโลโก้ต่อ tab | ค่า expected จำนวน | รอตอบ |
+| Q-030 | Home | Mobile Solution banner ไม่มี chips และคำบรรยายต่างจาก Desktop — ตั้งใจหรือไม่ | เคส responsive | รอตอบ |
+
+## Menu
+| รหัส | หน้า | คำถาม | ทำไมต้องรู้ | สถานะ |
+|---|---|---|---|---|
+| Q-031 | Menu | "Solution for Event เป็น Active ทุกหน้า EVP" — ครอบคลุม URL ใด (เฉพาะ /solutions/* หรือทั้งเว็บ) | เคส active state | รอตอบ |
+| Q-032 | Menu | Desktop: hover กับ click ใช้ร่วมกันอย่างไร (click ซ้ำปิดได้ไหม, touch ขนาด desktop) | เคสเปิด/ปิด mega menu | รอตอบ |
+| Q-033 | Menu | Tablet มี body scroll lock เหมือน Mobile ไหม? Esc ปิดได้บน Tablet/Mobile ไหม? | เคส keyboard/scroll | รอตอบ |
+| Q-034 | Menu | ปุ่ม Hamburger สถานะปิดไม่มีในภาพ (มีแค่ X) | locator/visual ของปุ่ม | รอตอบ |
+| Q-035 | Menu | Accordion Tablet/Mobile เริ่มต้นหุบเสมอ และกางได้ครั้งละหนึ่งเท่านั้นหรือไม่ | เคส accordion | รอตอบ |
 
 ## About Us
+| รหัส | หน้า | คำถาม | ทำไมต้องรู้ | สถานะ |
+|---|---|---|---|---|
+| Q-036 | About Us | MileStones: CMS หรือ hard-code? ข้อความการ์ดยัง Lorem ipsum; "Recent" vs 2025 (ไม่มี tab 2025 แต่การ์ดเขียน "Recent 2025") | ค่า expected tab/การ์ด | รอตอบ |
+| Q-037 | About Us | MileStones carousel วน loop ไหม ลูกศร ‹ แสดงเมื่อใด | เคส carousel | รอตอบ |
+| Q-038 | About Us | Our Leaders: ข้อความรองยัง Lorem ipsum, มีกลุ่มอื่นนอกจาก "C Level"? ไอคอน Values ยัง placeholder | ค่า expected | รอตอบ |
+| Q-039 | About Us | เฟรมกลุ่มขวา (อย่างละ 2 ต่อ viewport) ต่างกันอย่างไร (TH? state?) — ไม่มีป้าย อ่านจากภาพย่อ; ข้อความในไทม์ไลน์ตัวเล็กมาก อาจอ่านผิด (เช่น "Roo-young") | spec อาจไม่ครบ ต้องตรวจกับ Figma ต้นฉบับ | รอตอบ |
 
 ## Get in Touch
+| รหัส | หน้า | คำถาม | ทำไมต้องรู้ | สถานะ |
+|---|---|---|---|---|
+| Q-040 | Get in Touch | ไม่มี consent checkbox / ลิงก์ Privacy Policy (PDPA) — ตั้งใจหรือขาด? | ความเสี่ยงด้านกฎหมาย; เคส consent | รอตอบ |
+| Q-041 | Get in Touch | ภาพคอลัมน์ขวาเป็น placeholder; Tablet/Mobile ไม่แสดงภาพใช่หรือไม่ | visual/responsive | รอตอบ |
+| Q-042 | Get in Touch | เตือนอีเมล gmail/hotmail จะทำไหม ข้อความอะไร | เคส email | รอตอบ |
+| Q-043 | Get in Touch | Your Message มี counter ไหม เกิน 1,000 ตัดหรือ error; Name เกิน 100 / 1 ตัว ใช้ข้อความ "Please enter your name" เดียวกันไหม (Contact Us ถามความยาวสูงสุดด้วย) | boundary tests | รอตอบ |
+| Q-044 | Get in Touch | Loading "auto → Success 1.5s" vs timeout 15 วินาที — 1.5s เป็นแค่ prototype? | timeout ของเทส | รอตอบ |
+| Q-045 | Get in Touch | Success "Back to Home / ✕ → Homepage" vs "เปิดจากหน้าอื่นให้อยู่หน้าเดิม" — ยึดข้อไหน | expected navigation หลังส่ง | รอตอบ |
+| Q-046 | Get in Touch | อีเมล/เบอร์สำรองเมื่อ fail ซ้ำ และ "ซ้ำ" = กี่ครั้ง | เคส error ซ้ำ (mock) | รอตอบ |
 
 ## Solutions
+| รหัส | หน้า | คำถาม | ทำไมต้องรู้ | สถานะ |
+|---|---|---|---|---|
+| Q-047 | Platform | ลิงก์การ์ด Eventpass/eventmate ขีดฆ่า — ตัดแน่นอน? EventConnex ลิงก์ไป URL ใด | เคสลิงก์การ์ด | รอตอบ |
+| Q-048 | Platform, Service, Media | Stats (เช่น 320 / 1K+ / 200K / 200+) จริงหรือ placeholder? Tablet แถวเดียวหรือ 2 แถว | ค่า expected/layout | รอตอบ |
+| Q-049 | Platform | การ์ดสินค้าเป็นภาพทั้งใบ — ข้อความควรเป็น HTML text (SEO/แปล/a11y) หรือไม่; "Eventpass Pass" vs "Eventpass Passport"; Eventpass Travel ไม่อยู่ใน option; หัวข้อ "for all your Event Need" (ไม่มี s) | a11y, ค่า expected | รอตอบ |
+| Q-050 | Platform, Service, Media, Tech | Our Experiences: เนื้อหา placeholder (Lorem/"Loerem ipsum"/"NAMENAME"), การ์ดคลิกไปไหน (TBD), CMS หรือไม่, จำนวนการ์ด | เคส section ร่วม 4 หน้า | รอตอบ |
+| Q-051 | Service | ลำดับการ์ด Our Service (ดีไซน์ vs Dev note 06 vs dropdown) ใช้ลำดับไหน | ค่า expected ลำดับ | รอตอบ |
+| Q-052 | Service | MatchX banner: URL (TBD), "EXPLORE MatchX" ภาพหรือปุ่มจริง, Mobile มีภาพเฉพาะไหม | เคสลิงก์ | รอตอบ |
+| Q-053 | Media | URL โซเชียล 10 ช่อง Our Media ("รอ URL"); ยอดผู้ติดตาม CMS/API หรือ hardcode | link check + ค่า expected | รอตอบ |
+| Q-054 | Media | Dev note 08 "ภาพเต็มความกว้าง 1:1" หมายถึงอะไร; การ์ดบริการ 3 ใบ/highlight banner ต้องมี CTA ไหม; ชื่อ "Our Trust Partner" vs "Our Trusted Customers" | visual/ลิงก์ | รอตอบ |
+| Q-055 | Tech | ภาพ Data Intelligence Platform placeholder; AI section note 6 การ์ดแต่ดีไซน์มี 5 — การ์ดที่ 6? Certificate note 4 แต่มี aws PARTNER เพิ่ม | ค่า expected จำนวน | รอตอบ |
+| Q-056 | Tech | ปลายทาง EXPLORE "{{ Web แยก BU3 TECH }}" URL จริง เปิด tab ใหม่ไหม; www.palmmind.com เป็นลิงก์หรือแค่ภาพ | เคสลิงก์ภายนอก | รอตอบ |
+| Q-057 | Tech, Platform, Service | คำผิดในดีไซน์ "Project Delevered", "...atfrom" และหัวข้อย่อยทุก platform เหมือนกัน (placeholder?) — แก้หรือคงไว้ | ค่า expected ข้อความ | รอตอบ |
 
 ## Contact Us
+| รหัส | หน้า | คำถาม | ทำไมต้องรู้ | สถานะ |
+|---|---|---|---|---|
+| Q-058 | Contact Us | ปุ่มแผนที่ "Open in Maps" (Dev Note) แต่ UI `เปิดใน Maps` — ภาษาตาม Google embed หรือกำหนดเอง | ค่า expected (embed ใน iframe ควร test แบบ manual) | รอตอบ |
+| Q-059 | Contact Us | Intro ยัง Lorem ipsum — รอข้อความจริง EN/TH; ฟอร์ม/footer Mobile และส่วนล่าง Tablet อ่านจาก overview ความละเอียดต่ำ | spec อาจไม่ครบ | รอตอบ |
 
 ## Chat AI
+| รหัส | หน้า | คำถาม | ทำไมต้องรู้ | สถานะ |
+|---|---|---|---|---|
+| Q-060 | Chat AI | Tablet: modal เต็มจอจากด้านล่าง (Dev Notes) หรือ panel ลอย (ภาพ) | expected layout tablet | รอตอบ |
+| Q-061 | Chat AI | Welcome state: quick reply chips + ข้อความแจ้ง AI + ลิงก์ Privacy Policy (PDPA) ไม่มีในภาพ — ข้อความ/chips จริง; เครื่องหมายคำพูดครอบข้อความต้อนรับตั้งใจไหม; "See pricing" ทำอะไร | เคส welcome | รอตอบ |
+| Q-062 | Chat AI | Offline: ส่งอัตโนมัติเมื่อกลับ online หรือ Tap to retry, คิวกี่ข้อความ; state "Contact our team" (error ≥2) นับต่อข้อความหรือ session หน้าตาอย่างไร | เคส offline/error (`context.setOffline`, route mock) | รอตอบ |
+| Q-063 | Chat AI | ค่าแน่นอนของ ~1,000 ตัวอักษร / ~20 วินาที; เกินแล้วตัดหรือแจ้งเตือน | boundary + timeout | รอตอบ |
+| Q-064 | Chat AI | Launcher ขณะเปิดแสดง × กดแล้วปิดไหม; Mobile ซ่อน launcher ขณะเปิดไหม | เคสเปิด/ปิด | รอตอบ |
+| Q-065 | Chat AI | บทสนทนาเก็บ sessionStorage หรือ server, หมดอายุเมื่อไร, รองรับไทย/สลับภาษาไหม | เคส persistence | รอตอบ |
+| Q-066 | Chat AI | มี test hook / mock endpoint ของ AI API ไหม (คำตอบ AI ไม่ deterministic) | จำเป็นต่อ automation ที่เสถียร | รอตอบ |
 
 ## Legal (Cookies / Privacy / Terms)
+| รหัส | หน้า | คำถาม | ทำไมต้องรู้ | สถานะ |
+|---|---|---|---|---|
+| Q-067 | Cookies Policy | คอลัมน์ Consent เขียน "Required" ให้ Functional/Analytics/Marketing — หมายถึงต้องขอความยินยอม? ควรเป็น "Consent required"/"Opt-in" | ความถูกต้องเนื้อหา PDPA | รอตอบ |
+| Q-068 | Cookies Policy | "Show cookies (n)" ขยายแล้วแสดงอะไร (ไม่มีดีไซน์) | เคส expand | รอตอบ |
+| Q-069 | Privacy, Terms, Cookies | TOC: active ตาม scroll? sticky? accordion Tablet/Mobile ยุบหลังเลือกไหม (ไม่มีสถานะขยายในดีไซน์) | เคส TOC/anchor | รอตอบ |
+| Q-070 | Privacy | ปุ่ม "Contact DPO" ไปไหน (mailto:dpo@eventthai.com / Get in Touch / Contact Us) | เคสลิงก์ | รอตอบ |
+| Q-071 | Privacy, Terms | "Last updated" ค่าคงที่หรือ CMS | assert ค่า | รอตอบ |
+| Q-072 | Terms | คำว่า Privacy Policy / Cookies Policy / Get in Touch form ในเนื้อหาควรเป็นลิงก์ไหม | link check | รอตอบ |
 
 ## 404
+| รหัส | หน้า | คำถาม | ทำไมต้องรู้ | สถานะ |
+|---|---|---|---|---|
+| Q-073 | 404 | ต้องส่ง HTTP status 404 จริงหรือไม่ (SPA อาจตอบ 200) | assert `response.status()` | รอตอบ |
+| Q-074 | 404 | เนื้อหา dropdown "Solution for Event" และเมนู hamburger ไม่มีในดีไซน์ 404 — ใช้ component Menu เดียวกันใช่ไหม | reuse เคส MN | รอตอบ |
