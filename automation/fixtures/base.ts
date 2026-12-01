@@ -2,7 +2,7 @@ import { test as base, expect, type ConsoleMessage, type Request, type Route } f
 import { env, SKIP_NO_BASE_URL, SKIP_NO_SUBMIT } from '../utils/env';
 import { Tag } from '../utils/tags';
 import { viewportNameOf } from '../utils/viewports';
-import { ANALYTICS_HOSTS, COOKIE_CONSENT_KEY, UNSAFE_METHODS, rejectAllConsent } from '../testdata/network';
+import { ALLOWED_UNSAFE_HOSTS, ANALYTICS_HOSTS, COOKIE_CONSENT_KEY, UNSAFE_METHODS, rejectAllConsent } from '../testdata/network';
 import { CONSOLE_ALLOWLIST } from '../testdata/console-allowlist';
 
 /**
@@ -63,6 +63,15 @@ function isAnalytics(url: string): boolean {
   }
 }
 
+function isAllowedThirdParty(url: string): boolean {
+  try {
+    const host = new URL(url).hostname;
+    return ALLOWED_UNSAFE_HOSTS.some((a) => a.host.test(host));
+  } catch {
+    return false;
+  }
+}
+
 function allowedConsole(entry: ConsoleEntry): boolean {
   return CONSOLE_ALLOWLIST.some((a) => a.pattern.test(entry.text) || (entry.url ? a.pattern.test(entry.url) : false));
 }
@@ -100,7 +109,7 @@ export const test = base.extend<Options & Fixtures>({
         network.blocked.push({ method: request.method(), url, reason: 'analytics' });
         return route.fulfill({ status: 204, body: '' });
       }
-      if (UNSAFE_METHODS.has(request.method()) && !realSubmitAllowed) {
+      if (UNSAFE_METHODS.has(request.method()) && !realSubmitAllowed && !isAllowedThirdParty(url)) {
         network.blocked.push({ method: request.method(), url, reason: 'unmocked-unsafe' });
         return route.abort('blockedbyclient');
       }

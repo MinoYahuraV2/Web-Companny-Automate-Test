@@ -13,7 +13,8 @@ export interface FocusIndicator {
 
 const PROPS = ['outlineStyle', 'outlineWidth', 'outlineColor', 'boxShadow', 'borderColor', 'backgroundColor', 'textDecorationLine'] as const;
 
-/** เรียกขณะ element ได้ focus จากคีย์บอร์ดอยู่ (เช่นหลังกด Tab) focus จะถูกคืนให้ element เดิม */
+/** เรียกขณะ element ได้ focus จากคีย์บอร์ดอยู่ (เช่นหลังกด Tab) focus จะถูกคืนให้ element เดิม
+ *  ตรวจ element เองและ ancestor 2 ชั้น เพราะบางช่อง (เช่น select + input เบอร์โทร) แสดงกรอบที่ wrapper ด้วย :focus-within */
 export async function activeElementFocusIndicator(page: Page): Promise<FocusIndicator> {
   return page.evaluate((props) => {
     const el = document.activeElement as HTMLElement | null;
@@ -22,13 +23,16 @@ export async function activeElementFocusIndicator(page: Page): Promise<FocusIndi
       return Object.fromEntries(props.map((p) => [p, s[p]]));
     };
     if (!el || el === document.body) return { visible: false, focused: {}, unfocused: {} };
-    const focused = read(el);
+    const chain = [el, el.parentElement, el.parentElement?.parentElement].filter(Boolean) as HTMLElement[];
+    const focusedAll = chain.map(read);
     el.blur();
-    const unfocused = read(el);
+    const unfocusedAll = chain.map(read);
     el.focus({ preventScroll: true });
-    const outline = focused.outlineStyle !== 'none' && parseFloat(focused.outlineWidth) > 0;
-    const changed = ['boxShadow', 'borderColor', 'backgroundColor', 'textDecorationLine'].some((p) => focused[p] !== unfocused[p]);
-    return { visible: outline || changed, focused, unfocused };
+    const outline = focusedAll[0].outlineStyle !== 'none' && parseFloat(focusedAll[0].outlineWidth) > 0;
+    const changed = chain.some((_, i) =>
+      ['outlineStyle', 'boxShadow', 'borderColor', 'backgroundColor', 'textDecorationLine'].some((p) => focusedAll[i][p] !== unfocusedAll[i][p]),
+    );
+    return { visible: outline || changed, focused: focusedAll[0], unfocused: unfocusedAll[0] };
   }, PROPS as unknown as string[]);
 }
 

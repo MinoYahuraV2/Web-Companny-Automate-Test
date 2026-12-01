@@ -44,6 +44,15 @@ export function topToBottom(boxes: Box[]): boolean {
   return boxes.every((b, i) => i === 0 || b.y > boxes[i - 1].y);
 }
 
+/** ลำดับการอ่าน: ถัดไปอยู่แถวล่าง หรือแถวเดียวกันแต่อยู่ขวา */
+export function readingOrder(boxes: Box[], tol = 2): boolean {
+  return boxes.every((b, i) => {
+    if (i === 0) return true;
+    const p = boxes[i - 1];
+    return b.y > p.y + tol || (Math.abs(b.y - p.y) <= tol && b.x > p.x);
+  });
+}
+
 /** จำนวนคอลัมน์ของกริด (นับค่า x ที่ต่างกัน) */
 export function columnCount(boxes: Box[], tol = 2): number {
   const xs: number[] = [];
