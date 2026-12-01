@@ -58,6 +58,38 @@
 - `testdata/menu.ts`: ลิงก์เมนู Solution for Event 4 หมวด ตามตาราง Link map ใน `figma/menu.png` (ยังไม่ได้เทียบกับเว็บจริง)
 - Dev Notes ใน `figma/menu.png` มีพฤติกรรมเมนูที่ใช้เขียนเคสได้ เช่น ปิดเมื่อกด Esc, mouse leave ~200ms, body scroll lock บนมือถือ, scroll-margin-top 96px / 80px, `aria-expanded` + `role="region"`
 
+- NF008 (ตัวพิมพ์ใหญ่ใน URL): เปิด `/en/CONTACT` ได้ HTTP 404 หน้า "Page not found" (case-sensitive ไม่ redirect) เคสยอมรับได้ทั้ง 2 แบบจนกว่าจะได้คำตอบ Q-005
+
+## ผลรันบน UAT 2026-12-01 (Home)
+บั๊กที่น่าจะเป็น (ไม่ได้แก้ Expected ให้ผ่าน) screenshot อยู่ที่ `reports/test-results/home-*/test-failed-1.png`
+
+| เคส | project | ที่เห็นจริง | ที่ควรเป็น |
+|---|---|---|---|
+| HM001, HM004–HM006 | ทุก project | รูป hero เป็น `<div role="img">` ว่าง ไม่มีรูปจริง (ไม่มี `<img>` / currentSrc) | รูป hero โหลดสำเร็จ และใช้ไฟล์แยกตามขนาดจอ |
+| HM033–HM035, HM050, HM054 | ตาม viewport | banner ของ Our Solution for Event เป็นภาพ placeholder อย่างเดียว ไม่มีข้อความ/chips ใน DOM (TH: ปุ่มเป็น "ดูเพิ่มเติม แพลตฟอร์ม") | ข้อความ banner, chips 4 อัน, ปุ่ม EXPLORE (ไม่แปล) |
+| HM048 | tablet ×2 | pagination dots อยู่ใต้ banner | อยู่ใต้ tabs และเหนือ banner |
+| HM057 | ทุก project | tab เริ่มต้นของ Our Trust Customer คือ "Government and NPO" | "Brands" [assumption Q-021] |
+| HM058, HM063 | ตาม viewport | alt ของโลโก้เป็น "Government and NPO logo 1" ฯลฯ ไม่ใช่ชื่อแบรนด์ | alt เป็นชื่อแบรนด์ตามลำดับใน Figma |
+| HM064 | tablet ×2 | กริดโลโก้ 6 คอลัมน์ | 9 × 4 เหมือน Desktop |
+| HM066 | mobile ×2 | กริดโลโก้ 3 คอลัมน์ | 6 คอลัมน์ [assumption Q-029] |
+| HM078, HM079, HM085 | ตาม viewport | alt โลโก้พันธมิตรเป็น "Partner 1"–"Partner 8" | ชื่อพันธมิตร (ตราหน่วยงาน, DITP, Grab Food ...) |
+| HM080–HM082 | desktop | ปุ่ม "<" ">" ของ Our Trust Partner disabled (8 โลโก้แสดงครบ) | กดเลื่อนชุดโลโก้ได้ [assumption Q-083] |
+| HM025 | desktop | TH: คำอธิบายการ์ดแต่ละใบต่างกัน | ทั้ง 4 ใบ "ผู้เชี่ยวชาญด้านเทคโนโลยีและบริการอีเว้นท์ครบวงจร" [assumption Q-080] |
+| HM088 | ทุก project | ปุ่มฟอร์มแสดง "Send Message" | "SEND MESSAGE" |
+| HM089 | ทุก project | placeholder: Company Email "name@company.com", Phone "Phone number", Message "How can we help?" | "Your company email", "Your phone", "Your message..." |
+| HM100, HM101 | ทุก project | กดส่งฟอร์มที่กรอกถูกต้องแล้วไม่มี request ออกไปเลย ขึ้นกรอบแดง "We couldn't send your message" ทันที (น่าจะยังไม่ต่อ endpoint Q-010) จึงทดสอบ Loading/Success และการจัดการ 500 ไม่ได้ | ส่ง request แล้วแสดง Loading → Success (mock 200) / Error (mock 500) |
+| HM109 | ทุก project | โลโก้ใน footer ไม่ใช่ลิงก์ | กดแล้วไป `/en/` |
+| HM111 | desktop | TH: footer ยังเป็น "Eventthai Co., Ltd." และที่อยู่ภาษาอังกฤษ | "บริษัท อีเว้นท์ไทย จำกัด" และที่อยู่ไทย [assumption Q-015] |
+| HM114 | tablet ×2, mobile ×2 | ลำดับลิงก์ Service เหมือน Desktop (Platform, Service, Media, Tech) | Platform, Media, Service, Tech ตามดีไซน์ Tablet/Mobile [assumption Q-014] |
+| HM121 | ทุก project | กด "Eventpass Group" ใน footer ไป `/en/about-us/` แล้วหน้าเลื่อนลงเท่าความสูง navbar (77px / 65px) | อยู่บนสุด scrollY = 0 |
+| HM135 | tablet ×2 | footer Tablet ชิดซ้าย (โลโก้/ชื่อบริษัท/© ไม่กึ่งกลาง) | จัดกึ่งกลาง |
+| HM136 | mobile ×2 | คอลัมน์ About และ Company ไม่อยู่ข้างกัน | 2 คอลัมน์ข้างกัน |
+
+ข้อสังเกตที่ไม่ใช่บั๊กของเทส
+- ฟอร์มในหน้ามีข้อความ "[PLACEHOLDER] By sending this form, you agree to our Privacy Policy"
+- Careers ใน footer เป็นข้อความธรรมดา (ไม่ใช่ลิงก์) HM128 จึงผ่าน
+- network guard ปล่อย POST ของ Google Maps (iframe หน้า Contact Us) ผ่าน (`testdata/network.ts` → `ALLOWED_UNSAFE_HOSTS`)
+- focus-visible heuristic ตรวจ element และ ancestor 2 ชั้น เพราะช่องเบอร์โทรแสดงกรอบ focus ที่ wrapper
 ## ไฟล์ Figma
 - คัดลอกจาก `C:\Users\Asus\Documents\Web Companny Figma\` มาที่ `figma/` และเปลี่ยนชื่อ ไฟล์ต้นฉบับยังอยู่ครบ
 - ขนาดไฟล์ทั้งหมดราว 150 MB (ไฟล์ใหญ่สุด about-us.png 22 MB)
