@@ -9,9 +9,10 @@ export default defineConfig({
   testDir: './tests',
   outputDir: path.join(REPORTS_DIR, 'test-results'),
   fullyParallel: true,
+  workers: env.workers,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
-  timeout: 30_000,
+  timeout: 45_000,
   expect: { timeout: 10_000 },
 
   reporter: [
@@ -27,6 +28,9 @@ export default defineConfig({
     video: 'off',
     locale: 'en-US',
     timezoneId: 'Asia/Bangkok',
+    // ให้ network guard (fixtures/base.ts) เห็นทุก request
+    serviceWorkers: 'block',
+    navigationTimeout: 30_000,
   },
 
   // ขนาดจอตาม Figma (utils/viewports.ts) ชื่อ project = "<ขนาดจอ>" หรือ "<ขนาดจอ>-<browser>"

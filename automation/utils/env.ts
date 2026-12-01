@@ -19,10 +19,22 @@ function readBaseUrl(): string | undefined {
   return raw.replace(/\/+$/, '');
 }
 
+function readWorkers(): number {
+  const raw = (process.env.WORKERS ?? '').trim();
+  if (!raw) return 2;
+  const n = Number(raw);
+  if (!Number.isInteger(n) || n < 1) {
+    throw new Error(`WORKERS ต้องเป็นจำนวนเต็มตั้งแต่ 1 ขึ้นไป (ได้ "${raw}")`);
+  }
+  return n;
+}
+
 export const env = {
   baseURL: readBaseUrl(),
   /** กดส่งฟอร์มจริงได้เฉพาะเมื่อ ALLOW_SUBMIT=yes */
   allowSubmit: (process.env.ALLOW_SUBMIT ?? '').trim().toLowerCase() === 'yes',
+  /** จำนวน worker ค่าเริ่มต้น 2 เพราะ UAT ใช้ร่วมกับทีม */
+  workers: readWorkers(),
 };
 
 export const SKIP_NO_BASE_URL =
