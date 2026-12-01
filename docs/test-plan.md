@@ -27,7 +27,8 @@
 - Test Case รายหน้า: `testcases/*.csv`
 
 ## 3. สภาพแวดล้อม (Environment)
-- URL ที่ใช้ทดสอบ: (รอ dev — Q-001) ตั้งผ่าน `BASE_URL`
+- URL ที่ใช้ทดสอบ: UAT `https://eventpass-group-uat.eventpass.biz` (หน้าแรก `/en/`, ตรวจแล้ว 2026-12-01 — Q-001) ตั้งผ่าน `BASE_URL`
+- UAT เป็น environment ที่ใช้ร่วมกับทีมอื่น: ห้ามส่งฟอร์มจริง (ส่งจริงได้เฉพาะเคส `@submit` เมื่อตั้ง `ALLOW_SUBMIT=yes`) และจำกัดจำนวน parallel workers (เช่น `--workers=2`) เพื่อไม่ให้ UAT รับโหลดเกิน
 - Browser: Chromium และ WebKit (Playwright) WebKit ใช้แทน Safari บน iPad / iPhone
 - ขนาดจอ: Desktop 1512 / Tablet 834 / Mobile 390 (ตาม Figma — รอยืนยัน breakpoint Q-007) project: desktop, tablet-chromium, tablet-webkit, mobile-chromium, mobile-webkit
 
@@ -38,6 +39,7 @@
 
 ### 4.1 กลยุทธ์
 - **Functional**: เขียนตาม bullet "สิ่งที่ทดสอบได้" ใน spec แต่ละหน้า; ใช้ locator แบบ role/text; เคสที่อิงสมมติฐานติด `@assumption` และอ้างรหัสคำถาม
+- **Locator**: เว็บบน UAT ไม่มี `data-testid` เลย → locator ใช้ role/label/text (`getByRole`, `getByLabel`, `getByText`) ซึ่งผูกกับข้อความและภาษา; แนะนำให้ทีม dev เพิ่ม `data-testid` เพื่อให้ locator เสถียรและไม่ขึ้นกับภาษา (EN/TH)
 - **Link / anchor**: สร้างตาราง link map จาก `figma/menu.png` (เช่น `/solutions/service#registration-ticketing`) เป็นข้อมูลชุดเดียว ใช้ data-driven test: คลิกแล้วตรวจ URL + element ของ anchor อยู่ใน viewport; ตรวจลิงก์ footer ทุกหน้า; link checker ยิง request ลิงก์ภายในทุกตัวต้องไม่ 404 (exclude Careers/TBD)
 - **Responsive**: รันทุกเทสบน 5 projects: `desktop`, `tablet-chromium`, `tablet-webkit`, `mobile-chromium`, `mobile-webkit`; เคสเฉพาะขนาดใช้ `test.skip` ตาม project (เช่น hamburger เฉพาะ tablet/mobile)
 - **Visual**: ขั้นแรกเทียบกับ Figma ด้วยตา (manual) และบันทึกผลใน testcases; ทำ screenshot baseline (`toHaveScreenshot`) เฉพาะเมื่อดีไซน์นิ่งและ placeholder (Lorem ipsum, ภาพว่าง) ถูกแทนด้วยของจริงแล้ว; mask ส่วนที่เปลี่ยนได้ (carousel, stats, ปี copyright, chat)
@@ -113,13 +115,33 @@
 - ฟอร์มอาจมี captcha ทำให้ automate การส่งไม่ได้
 
 ### 7.1 สิ่งที่ blocking
-1. ยังไม่มี `BASE_URL` (Q-001) — ยังรันเทสที่เปิดเว็บไม่ได้เลย
-2. Route ของหน้าที่ไม่ใช่ /solutions และปลายทางลิงก์ (Q-002, Q-005) — link map/link checker ไม่สมบูรณ์
-3. Meta viewport (Q-008) — ถ้าไม่มี เทส mobile/tablet ยังรันได้และถูกต้อง แต่เคส layout จะพังเกือบทั้งหมดจากสาเหตุเดียว ให้รายงานเป็นบั๊กตัวเดียว (cross-cutting) แทนการเปิดบั๊กแยกรายหน้า
-4. Get in Touch trigger/URL และวิธีส่งฟอร์มอย่างปลอดภัย (Q-009, Q-010)
-5. Breakpoint จริง (Q-007), โดเมนจริง (Q-004), กลไกสลับภาษา (Q-006)
-6. Mock/test hook ของ Chat AI (Q-066)
-- คำถามทั้งหมด: `docs/questions.md` (Q-001 – Q-084)
+> อัปเดต 2026-12-01 (ตรวจบน UAT): `BASE_URL` ไม่ blocking แล้ว (รู้ URL UAT — Q-001); route/ปลายทางลิงก์ (Q-002, Q-005), meta viewport (Q-008), กลไกภาษา `/en/` `/th/` (Q-006) และ HTTP 404 จริง (Q-073) ได้คำตอบแล้ว
+
+1. EVP Platform / Media / Tech ยังไม่ได้สร้าง — `/en/solutions/platform/`, `/en/solutions/media/`, `/en/solutions/tech/` ตอบ 404 บน UAT (Q-088) → เคส SP/SM/ST ยังรันไม่ได้, link checker ต้อง exclude ชั่วคราว
+2. Chat AI ยังอยู่ระหว่างต่อ endpoint (Lark: In Progress) และยังไม่มี mock/test hook (Q-066)
+3. Endpoint ของฟอร์ม และ test inbox ที่ปลอดภัยสำหรับการส่งจริง (Q-010; ฟอร์มส่งด้วย JS ไม่มี `action`), จุดเปิด Get in Touch/endpoint ของฟอร์ม 2 instance บน Home (Q-009)
+4. คำถามที่ยังเปิดอยู่: breakpoint จริง (Q-007), โดเมน production (Q-004), carousel autoplay (Q-085), honeypot `website` (Q-086) และข้ออื่นที่สถานะ "รอตอบ"
+- คำถามทั้งหมด: `docs/questions.md` (Q-001 – Q-088)
+
+### 7.2 สถานะการพัฒนา (จาก Lark 2026-12-01)
+
+| หน้า | สถานะ Dev | ใช้งานได้บน UAT |
+|---|---|---|
+| Home | Dev Done | ได้ (`/en/`) |
+| About Us | Dev Done | ได้ (`/en/about-us/`) |
+| Contact Us | Dev Done | ได้ (`/en/contact/`) |
+| Get in Touch | Dev Done | ได้ (popup) |
+| EVP Service | Dev Done | ได้ (`/en/solutions/service/`) |
+| Cookies Policy (+ Cookie Consent Popup) | Dev Done | ได้ (`/en/cookies-policy/`) |
+| Privacy Policy | Dev Done | ได้ (`/en/privacy-policy/`) |
+| Terms and Conditions | Dev Done | ได้ (`/en/terms-and-conditions/`) |
+| Chat AI | In Progress (ต่อ end point) | ปุ่ม "Open chat" มี แต่ endpoint ยังไม่เสร็จ |
+| EVP Tech | In Progress (จัดวางโครงสร้างของหน้า) | ไม่ได้ (404) |
+| EVP Platform | ยังไม่เริ่ม | ไม่ได้ (404) |
+| EVP Media | ยังไม่เริ่ม | ไม่ได้ (404) |
+| Menu, 404 | ไม่มี sub-task แยก | ได้ (navbar มีทุกหน้า; path ที่ไม่มีอยู่ตอบ 404 จริง) |
+
+ยังไม่มีงานในสถานะ Waiting Test / QA
 
 ## 8. ตารางเวลา
 - (รอกำหนดหลังได้ BASE_URL) ลำดับ: P1 → P2 → P3

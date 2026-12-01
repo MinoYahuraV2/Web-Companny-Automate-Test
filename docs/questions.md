@@ -6,13 +6,15 @@ Q-004 เป็นต้นไปรวบรวมจาก `docs/requirements/
 ## ทั่วไป
 ### Q-001 URL ของเว็บที่ใช้ทดสอบ
 - ถามใคร: dev
-- สถานะ: รอตอบ
+- **สถานะ:** ตอบแล้ว (ตรวจบน UAT 2026-12-01)
+- คำตอบ: BASE_URL = https://eventpass-group-uat.eventpass.biz (หน้าแรก `/en/`) ไม่ต้อง login (เปิดอ่านได้โดยตรง)
 - คำถาม: URL ของ environment ที่ใช้ทดสอบ (dev / staging) และต้อง login หรือไม่
 - ผลกระทบ: ยังรันเทสที่เปิดเว็บไม่ได้
 
 ### Q-002 Route ของแต่ละหน้า
 - ถามใคร: dev
-- สถานะ: รอตอบ
+- **สถานะ:** ตอบแล้ว (ตรวจบน UAT 2026-12-01)
+- คำตอบ: route บน UAT: About Us `/en/about-us/` (ไม่มี trailing slash ก็ 200), Contact Us `/en/contact/`, Cookies `/en/cookies-policy/`, Privacy `/en/privacy-policy/`, Terms `/en/terms-and-conditions/`, Solutions `/en/solutions/{platform|service|media|tech}/` (TH ใช้ `/th/` prefix); Get in Touch และ Chat AI เป็น popup/ปุ่มใน navbar ("Get in Touch", "Open chat") ไม่มี route ของตัวเอง (deep link ยังรอ Q-009)
 - คำถาม: path ของหน้า About Us, Get in Touch, Contact Us, Chat AI, Cookies / Privacy / Terms (Figma ระบุแค่ /solutions/platform|service|media|tech)
 - หมายเหตุ (QA+BA): ส่วนที่เกี่ยวข้องรวมไว้ที่ Q-005 (ปลายทางลิงก์ทั้งหมด) และ Q-009 (Get in Touch มี URL หรือไม่)
 
@@ -30,13 +32,13 @@ Q-004 เป็นต้นไปรวบรวมจาก `docs/requirements/
 
 | รหัส | หน้า | คำถาม | ทำไมต้องรู้ (ผลต่อการทดสอบ) | สถานะ |
 |---|---|---|---|---|
-| Q-004 | Cookies Policy, Terms, Privacy, (การ์ด cookie ใน Figma) | โดเมนจริงคืออะไร? การ์ด cookie / mobile URL bar ใน Figma แสดง `eventthai.com` แต่เนื้อหาใช้ `eventpass.co`; อีเมล `info@eventpass.co` vs `dpo@eventthai.com` — ใช้โดเมน/อีเมลใด | กำหนด BASE_URL, ตรวจลิงก์ภายใน/ภายนอก, ค่า expected ของอีเมลใน legal pages | รอตอบ |
-| Q-005 | Menu, Home, 404, Terms, Privacy | ปลายทาง (URL) ของ Home, โลโก้, About Us, Contact Us, CONTACT US (404), chip EVP 4 อัน, ลิงก์ footer และ policy pages (เช่น /privacy-policy, /terms-and-conditions) | assert `href` และ navigation ทุกลิงก์; เช็ก "ลิงก์ภายในไม่ 404" ทำไม่ได้ถ้าไม่รู้ route | รอตอบ |
-| Q-006 | Menu, Privacy, Cookies, Get in Touch, 404, Solutions ×4, Contact Us | การสลับภาษา EN/TH ทำงานอย่างไร (URL prefix เช่น `/th/`, cookie, หรือ state)? ทุกหน้ามีเวอร์ชัน TH หรือไม่ (ดีไซน์ไม่มี TH ของ 404, legal, Get in Touch, Solutions) และข้อความ TH จริงคืออะไร | ต้องรู้เพื่อเขียนเคสสลับภาษา, ค่า expected ข้อความ TH และจำนวนชุดเคส (×2 ภาษา) | รอตอบ |
+| Q-004 | Cookies Policy, Terms, Privacy, (การ์ด cookie ใน Figma) | โดเมนจริงคืออะไร? การ์ด cookie / mobile URL bar ใน Figma แสดง `eventthai.com` แต่เนื้อหาใช้ `eventpass.co`; อีเมล `info@eventpass.co` vs `dpo@eventthai.com` — ใช้โดเมน/อีเมลใด → ข้อมูลจาก UAT: อีเมลบนเว็บคือ `info@eventpass.co`; UAT host คือ `eventpass.biz` (https://eventpass-group-uat.eventpass.biz); โดเมน production ยังไม่ทราบ | กำหนด BASE_URL, ตรวจลิงก์ภายใน/ภายนอก, ค่า expected ของอีเมลใน legal pages | รอตอบ |
+| Q-005 | Menu, Home, 404, Terms, Privacy | ปลายทาง (URL) ของ Home, โลโก้, About Us, Contact Us, CONTACT US (404), chip EVP 4 อัน, ลิงก์ footer และ policy pages (เช่น /privacy-policy, /terms-and-conditions) → คำตอบ: ยืนยันจาก UAT แล้ว: Home/โลโก้ `/en/`, About Us `/en/about-us/`, Contact Us `/en/contact/`, TH `/th/`, chip EVP `/en/solutions/platform/` `/en/solutions/service/` `/en/solutions/media/` `/en/solutions/tech/` (Platform/Media/Tech ยังตอบ 404 เพราะยังไม่ได้สร้าง — ดู Q-088), `/en/privacy-policy/`, `/en/cookies-policy/`, `/en/terms-and-conditions/`, `/en/about-us/#leadership`, `/en/about-us/#milestones`, `mailto:info@eventpass.co`; ยังเปิดอยู่: ปลายทาง Careers (Q-017) และ CONTACT US บนหน้า 404 | assert `href` และ navigation ทุกลิงก์; เช็ก "ลิงก์ภายในไม่ 404" ทำไม่ได้ถ้าไม่รู้ route | ตอบแล้ว (ตรวจบน UAT 2026-12-01) |
+| Q-006 | Menu, Privacy, Cookies, Get in Touch, 404, Solutions ×4, Contact Us | การสลับภาษา EN/TH ทำงานอย่างไร (URL prefix เช่น `/th/`, cookie, หรือ state)? ทุกหน้ามีเวอร์ชัน TH หรือไม่ (ดีไซน์ไม่มี TH ของ 404, legal, Get in Touch, Solutions) และข้อความ TH จริงคืออะไร → คำตอบ: ภาษาใช้ URL prefix `/en/...` และ `/th/...`; navbar มีลิงก์ "TH" ไป `/th/`; `<html lang="en">` บนหน้า EN (ข้อความ TH จริงของแต่ละหน้ายังต้องตรวจแยก) | ต้องรู้เพื่อเขียนเคสสลับภาษา, ค่า expected ข้อความ TH และจำนวนชุดเคส (×2 ภาษา) | ตอบแล้ว (ตรวจบน UAT 2026-12-01) |
 | Q-007 | Menu, 404, Cookies, Privacy, Chat AI, Terms | Figma frame 1512 / 834 / 390 คือ breakpoint จริงหรือไม่ (ค่าวัดจาก export ที่ 1x; Chat AI วัดได้ ≈1516/836/396)? ช่วง px ของ Desktop/Tablet/Mobile คืออะไร (หรือ 1440/768/375?) | กำหนด viewport ของ Playwright projects และเคสขอบ breakpoint | รอตอบ |
-| Q-008 | ทั้งเว็บ (Kiro พบระหว่างทำ automation) | ทุกหน้าต้องมี `<meta name="viewport" content="width=device-width, initial-scale=1">` ใช่หรือไม่? หากไม่มี mobile จะแสดงเป็น desktop ย่อขนาด | เป็น cross-cutting check ทุกหน้า; ถ้าไม่มี ผลทดสอบ mobile/tablet ยังใช้ได้ และจะแสดง layout ที่พังออกมาเป็นบั๊กของเว็บ (ต้องรู้ว่า dev ตั้งใจให้มีทุกหน้า เพื่อบันทึกเป็นบั๊กได้ ไม่ใช่ assumption) | รอตอบ |
-| Q-009 | Get in Touch, Home, Contact Us, Solutions ×4, Chat AI | Get in Touch เป็น popup modal (Desktop/Tablet) / bottom sheet (Mobile) ไม่ใช่หน้า — ยืนยันจุดเปิด (nav, ปุ่มในหน้า, 404, Chat AI "Demo Form", CTA ต่าง ๆ) และมี URL/hash ของตัวเองหรือไม่ (deep link ได้ไหม)? ฟอร์ม inline บน Home/Contact/Solutions เป็น component + endpoint เดียวกับ modal หรือไม่ (preset ค่าตาม source?) | กำหนดวิธีเปิดฟอร์มในเทส, ลดเคสซ้ำถ้าเป็น component เดียวกัน | รอตอบ |
-| Q-010 | Contact Us, Get in Touch, Chat AI | ทดสอบการส่งฟอร์มจริงอย่างปลอดภัยได้อย่างไร: มี test inbox / sandbox / test mode / header ข้ามการส่งจริง หรือ mock endpoint หรือไม่? endpoint + payload + field name? มี anti-spam (reCAPTCHA/honeypot) หรือไม่ | ปัจจุบันส่งจริงเฉพาะ `ALLOW_SUBMIT=yes`; captcha จะทำให้ automate การส่งไม่ได้ | รอตอบ |
+| Q-008 | ทั้งเว็บ (Kiro พบระหว่างทำ automation) | ทุกหน้าต้องมี `<meta name="viewport" content="width=device-width, initial-scale=1">` ใช่หรือไม่? หากไม่มี mobile จะแสดงเป็น desktop ย่อขนาด → คำตอบ: มี `<meta name="viewport" content="width=device-width, initial-scale=1">` บน UAT | เป็น cross-cutting check ทุกหน้า; ถ้าไม่มี ผลทดสอบ mobile/tablet ยังใช้ได้ และจะแสดง layout ที่พังออกมาเป็นบั๊กของเว็บ (ต้องรู้ว่า dev ตั้งใจให้มีทุกหน้า เพื่อบันทึกเป็นบั๊กได้ ไม่ใช่ assumption) | ตอบแล้ว (ตรวจบน UAT 2026-12-01) |
+| Q-009 | Get in Touch, Home, Contact Us, Solutions ×4, Chat AI | Get in Touch เป็น popup modal (Desktop/Tablet) / bottom sheet (Mobile) ไม่ใช่หน้า — ยืนยันจุดเปิด (nav, ปุ่มในหน้า, 404, Chat AI "Demo Form", CTA ต่าง ๆ) และมี URL/hash ของตัวเองหรือไม่ (deep link ได้ไหม)? ฟอร์ม inline บน Home/Contact/Solutions เป็น component + endpoint เดียวกับ modal หรือไม่ (preset ค่าตาม source?) → ข้อมูลจาก UAT: Home มีฟอร์มติดต่อ 2 instance แยกกัน (popup Get in Touch และฟอร์ม "A complete solution" ในหน้า) ฟิลด์เหมือนกัน; ยังต้องยืนยันจุดเปิด/URL และใช้ endpoint เดียวกันหรือไม่ | กำหนดวิธีเปิดฟอร์มในเทส, ลดเคสซ้ำถ้าเป็น component เดียวกัน | รอตอบ |
+| Q-010 | Contact Us, Get in Touch, Chat AI | ทดสอบการส่งฟอร์มจริงอย่างปลอดภัยได้อย่างไร: มี test inbox / sandbox / test mode / header ข้ามการส่งจริง หรือ mock endpoint หรือไม่? endpoint + payload + field name? มี anti-spam (reCAPTCHA/honeypot) หรือไม่ → ข้อมูลจาก UAT: ฟอร์มไม่มี attribute `action` (ส่งด้วย JS); endpoint ยังไม่ทราบ และยังต้องการ test inbox ที่ปลอดภัย | ปัจจุบันส่งจริงเฉพาะ `ALLOW_SUBMIT=yes`; captcha จะทำให้ automate การส่งไม่ได้ | รอตอบ |
 | Q-011 | Home, Cookies Policy | Cookie consent: banner แสดงทุกหน้าหรือเฉพาะ Home? กด ✕/คลิก overlay = reject หรือไม่บันทึก? banner TH มีแค่ `ยอมรับ` (ไม่มี Reject all / Cookie Settings) ยึดแบบไหนตาม PDPA? ค่าเริ่มต้น toggle (Functional = ON ในดีไซน์) ควร OFF ทั้งหมดหรือไม่? (Cookies: อ่าน Figma ละเอียด 2026-12-01 พบว่า banner ไม่มีปุ่ม ✕ ทุก viewport — ยืนยันว่าผู้ใช้ต้องเลือก Accept/Reject/Settings เท่านั้นใช่หรือไม่) | เคส consent ทุกหน้า, ต้องจัดการ banner ก่อนเทสอื่น (storageState) | รอตอบ |
 | Q-012 | Cookies Policy | ต้องเพิ่มลิงก์ "Cookie Settings" ใน footer หรือไม่ (เนื้อหาอ้างถึง แต่ footer ไม่มี) | เคสเปิด Cookie Settings ภายหลัง | รอตอบ |
 | Q-013 | 404, Terms, Privacy, Cookies, Solutions ×4 | ชื่อลิงก์ footer "Term and Conditions" (ไม่มี s) ไม่ตรงกับ H1 "Terms and Conditions" — แก้หรือคงไว้? | ค่า expected ข้อความลิงก์ footer ทุกหน้า | รอตอบ |
@@ -52,6 +54,7 @@ Q-004 เป็นต้นไปรวบรวมจาก `docs/requirements/
 | Q-023 | Home, Solutions ×4, Get in Touch, Contact Us | ข้อความ validation / error / loading / success ของฟอร์มไม่มีในดีไซน์ (บางหน้า) — ข้อความจริงคืออะไร และ Success เป็น inline/toast/modal, reset ฟอร์มหรือไม่ | ค่า expected ของเคส negative/positive ฟอร์มทั้งหมด | รอตอบ |
 | Q-024 | Home, Get in Touch, Chat AI, Solutions ×4 | ตัวเลือก "Your Interest" แต่ละหน้า (Home 5 ตัวเลือก?), ค่า value/key ใน payload, single vs multi-select (Service = single, Tech = multi), label "Your Interest" vs "I'm interested in", "Other" vs "Other Eventpass Solutions" | เคส dropdown และ payload | รอตอบ |
 | Q-025 | Home, Contact Us, Get in Touch | Phone: รายการ country code (นอกจาก +66), กติกา 9–10 หลักใช้ทุกประเทศหรือเฉพาะ +66, รับ 0 นำหน้า/ช่องว่างไหม | เคส validation phone | รอตอบ |
+| Q-087 | Home, Contact Us, Get in Touch | ช่อง country code และ Your Interest เป็น native `<select>` หรือ custom component? → คำตอบ: country code = native `<select>` (`countryCode`), Your Interest = custom component (ปุ่ม ไม่ใช่ native select) | เลือกวิธี automate (การเปิดรายการ OS picker ของ native select → manual; ค่า default/ค่าที่เลือก automate ได้) | ตอบแล้ว (ตรวจบน UAT 2026-12-01) |
 
 ## Home
 | รหัส | หน้า | คำถาม | ทำไมต้องรู้ | สถานะ |
@@ -65,6 +68,7 @@ Q-004 เป็นต้นไปรวบรวมจาก `docs/requirements/
 | Q-081 | Home | ปุ่ม Solution banner ใน TH ยังเป็น "EXPLORE" ขณะที่ BU cards ใช้ `ดูเพิ่มเติม` — ตั้งใจหรือควรแปล | ค่า expected label ปุ่ม TH | รอตอบ |
 | Q-082 | Home | ไม่มีดีไซน์ Tablet TH / Mobile TH — ข้อความไทยยาว (เช่น "ภาครัฐและองค์กรไม่แสวงหากำไร") ต้องตัดบรรทัด/เลื่อน (scroll) อย่างไร | เคส responsive TH / overflow | รอตอบ |
 | Q-083 | Home | Our Trust Partner แสดงโลโก้ต่อหน้าไม่เท่ากัน (Desktop 8, Tablet 6) — จำนวนต่อหน้าแต่ละ breakpoint (รวม Mobile) คือเท่าไร | ค่า expected จำนวนโลโก้/หน้า | รอตอบ |
+| Q-085 | Home | carousel Our Solution / Our Trust Customer / Our Trust Partner เล่นอัตโนมัติ (autoplay) หรือไม่ ถ้ามี interval เท่าไร หยุดเมื่อ hover/focus ไหม | กระทบ HM032, HM036–HM046, HM080–HM081 (expected และการ mask/รอใน visual) | รอตอบ |
 
 ## Menu
 | รหัส | หน้า | คำถาม | ทำไมต้องรู้ | สถานะ |
@@ -95,6 +99,7 @@ Q-004 เป็นต้นไปรวบรวมจาก `docs/requirements/
 | Q-044 | Get in Touch | Loading "auto → Success 1.5s" vs timeout 15 วินาที — 1.5s เป็นแค่ prototype? | timeout ของเทส | รอตอบ |
 | Q-045 | Get in Touch | Success "Back to Home / ✕ → Homepage" vs "เปิดจากหน้าอื่นให้อยู่หน้าเดิม" — ยึดข้อไหน | expected navigation หลังส่ง | รอตอบ |
 | Q-046 | Get in Touch | อีเมล/เบอร์สำรองเมื่อ fail ซ้ำ และ "ซ้ำ" = กี่ครั้ง | เคส error ซ้ำ (mock) | รอตอบ |
+| Q-086 | Get in Touch, Contact Us, Home | ฟิลด์ hidden `website` ในฟอร์มเป็น honeypot กัน spam ใช่หรือไม่ — ต้องซ่อนและว่างเสมอ (ถ้ามีค่า ฟอร์มจะถูก reject/ทิ้งเงียบ ๆ?) | เคส honeypot และกันไม่ให้ automation กรอกฟิลด์นี้โดยไม่ตั้งใจ | รอตอบ |
 
 ## Solutions
 | รหัส | หน้า | คำถาม | ทำไมต้องรู้ | สถานะ |
@@ -112,6 +117,7 @@ Q-004 เป็นต้นไปรวบรวมจาก `docs/requirements/
 | Q-057 | Tech, Platform, Service | คำผิดในดีไซน์ "Project Delevered", "...atfrom" และหัวข้อย่อยทุก platform เหมือนกัน (placeholder?) — แก้หรือคงไว้ (Tech: พบเพิ่มว่า bullet " Exhibitor Portal" มีช่องว่างนำหน้า — อ่าน Figma ละเอียด 2026-12-01) | ค่า expected ข้อความ | รอตอบ |
 | Q-077 | Tech | AI cards บน Tablet เป็น 3+2 เหลือช่องว่างในแถวล่าง — ตั้งใจชิดซ้าย หรือควรจัดกึ่งกลาง / รอการ์ดที่ 6 (ดู Q-055) | visual/layout tablet | รอตอบ |
 | Q-084 | Tech | สีคำอธิบาย/หัวข้อย่อยของ platform บน Tablet/Mobile สลับเทา/เข้ม — ตั้งใจหรือไม่ | visual T/M | รอตอบ |
+| Q-088 | Platform, Media, Tech | `/en/solutions/platform/`, `/en/solutions/media/`, `/en/solutions/tech/` ตอบ 404 บน UAT — ยืนยันกำหนดส่ง (Lark: Tech = In Progress, Platform/Media = ยังไม่เริ่ม) | วางแผนรอบทดสอบ SP/SM/ST และ link checker ต้อง exclude ชั่วคราว | รอตอบ |
 
 ## Contact Us
 | รหัส | หน้า | คำถาม | ทำไมต้องรู้ | สถานะ |
@@ -145,5 +151,5 @@ Q-004 เป็นต้นไปรวบรวมจาก `docs/requirements/
 ## 404
 | รหัส | หน้า | คำถาม | ทำไมต้องรู้ | สถานะ |
 |---|---|---|---|---|
-| Q-073 | 404 | ต้องส่ง HTTP status 404 จริงหรือไม่ (SPA อาจตอบ 200) | assert `response.status()` | รอตอบ |
+| Q-073 | 404 | ต้องส่ง HTTP status 404 จริงหรือไม่ (SPA อาจตอบ 200) → คำตอบ: ส่ง HTTP 404 จริง (`/en/this-page-does-not-exist-qa/` ตอบ 404) | assert `response.status()` | ตอบแล้ว (ตรวจบน UAT 2026-12-01) |
 | Q-074 | 404 | เนื้อหา dropdown "Solution for Event" และเมนู hamburger ไม่มีในดีไซน์ 404 — ใช้ component Menu เดียวกันใช่ไหม | reuse เคส MN | รอตอบ |

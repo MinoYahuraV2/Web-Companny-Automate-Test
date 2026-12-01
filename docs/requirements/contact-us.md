@@ -71,7 +71,7 @@
 
 - สถานะฟอร์ม: Default → Filled → (Error / Loading) → Success — **ดีไซน์ไม่ได้แสดงภาพสถานะ Error/Loading/Success และไม่มีข้อความ validation**
 - ปุ่ม `SEND MESSAGE` → POST form
-- **ข้อกำหนดสำหรับการทดสอบ: การส่งจริง (real submission) ต้องปิดไว้เป็นค่าเริ่มต้น** — ใน Playwright ให้ intercept/mock request POST (`page.route`) และเปิดส่งจริงได้เฉพาะเมื่อกำหนด env flag ชัดเจน (เช่น `ALLOW_REAL_SUBMIT=1`) บน environment ที่อนุญาตเท่านั้น
+- **ข้อกำหนดสำหรับการทดสอบ: การส่งจริง (real submission) ต้องปิดไว้เป็นค่าเริ่มต้น** — ใน Playwright ให้ intercept/mock request POST (`page.route`) และเปิดส่งจริงได้เฉพาะเมื่อกำหนด env flag ชัดเจน (เช่น `ALLOW_SUBMIT=yes`) บน environment ที่อนุญาตเท่านั้น
 
 ### อื่น ๆ
 - ลิงก์ navbar/footer, EN|TH, Get in Touch modal, ☰, `เปิดใน Maps`, tel:, mailto:, Chat button (ตามตารางข้างบน)
