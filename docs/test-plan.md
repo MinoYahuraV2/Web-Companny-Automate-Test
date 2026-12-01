@@ -113,7 +113,7 @@
 ### 7.1 สิ่งที่ blocking
 1. ยังไม่มี `BASE_URL` (Q-001) — ยังรันเทสที่เปิดเว็บไม่ได้เลย
 2. Route ของหน้าที่ไม่ใช่ /solutions และปลายทางลิงก์ (Q-002, Q-005) — link map/link checker ไม่สมบูรณ์
-3. Meta viewport (Q-008) — ถ้าไม่มี ผล mobile/tablet ไม่น่าเชื่อถือ
+3. Meta viewport (Q-008) — ถ้าไม่มี เทส mobile/tablet ยังรันได้และถูกต้อง แต่เคส layout จะพังเกือบทั้งหมดจากสาเหตุเดียว ให้รายงานเป็นบั๊กตัวเดียว (cross-cutting) แทนการเปิดบั๊กแยกรายหน้า
 4. Get in Touch trigger/URL และวิธีส่งฟอร์มอย่างปลอดภัย (Q-009, Q-010)
 5. Breakpoint จริง (Q-007), โดเมนจริง (Q-004), กลไกสลับภาษา (Q-006)
 6. Mock/test hook ของ Chat AI (Q-066)
