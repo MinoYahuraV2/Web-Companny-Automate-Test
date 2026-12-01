@@ -1,5 +1,15 @@
 import type { Page, Request, Route } from '@playwright/test';
-import { UNSAFE_METHODS } from '../testdata/network';
+import { ALLOWED_UNSAFE_HOSTS, UNSAFE_METHODS } from '../testdata/network';
+
+/** request ภายนอกที่ไม่ใช่ฟอร์ม (เช่น Google Maps) ไม่นับเป็นการส่งฟอร์ม */
+function isAllowedHost(url: string): boolean {
+  try {
+    const host = new URL(url).hostname;
+    return ALLOWED_UNSAFE_HOSTS.some((a) => a.host.test(host));
+  } catch {
+    return false;
+  }
+}
 
 /**
  * mock การส่งฟอร์ม: ดัก POST/PUT/PATCH/DELETE ทุกตัวของหน้า แล้วตอบแทน backend
@@ -32,7 +42,7 @@ export async function mockFormSubmit(page: Page, initial: FormMockOptions = {}):
   let releaseHeld: (() => void) | null = null;
 
   const handler = async (route: Route, request: Request) => {
-    if (!UNSAFE_METHODS.has(request.method())) return route.fallback();
+    if (!UNSAFE_METHODS.has(request.method()) || isAllowedHost(request.url())) return route.fallback();
     const body = request.postData();
     let json: unknown = null;
     try {
@@ -59,6 +69,6 @@ export async function mockFormSubmit(page: Page, initial: FormMockOptions = {}):
       opts = { status: 200, body: '{"ok":true}', ...o };
     },
     waitForRequest: (timeoutMs = 5000) =>
-      page.waitForRequest((r) => UNSAFE_METHODS.has(r.method()), { timeout: timeoutMs }),
+      page.waitForRequest((r) => UNSAFE_METHODS.has(r.method()) && !isAllowedHost(r.url()), { timeout: timeoutMs }),
   };
 }

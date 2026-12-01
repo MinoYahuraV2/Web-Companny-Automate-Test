@@ -67,6 +67,10 @@ export class ContactForm {
 
   async openInterest(): Promise<Locator> {
     if ((await this.interest.getAttribute('aria-expanded')) !== 'true') await this.interest.click();
+    // คลิกครั้งแรกอาจโดนจังหวะที่ช่องก่อนหน้า blur แล้ว layout ขยับ (ข้อความ error ขึ้น) ลองซ้ำ 1 ครั้ง
+    if (!(await expect(this.interest).toHaveAttribute('aria-expanded', 'true', { timeout: 1500 }).then(() => true, () => false))) {
+      await this.interest.click();
+    }
     await expect(this.interest).toHaveAttribute('aria-expanded', 'true');
     const lb = await this.listbox();
     await expect(lb).toBeVisible();

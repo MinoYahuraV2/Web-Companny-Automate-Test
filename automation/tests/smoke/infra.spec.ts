@@ -43,7 +43,7 @@ test.describe('Smoke: infra', { tag: Tag.smoke }, () => {
   });
 
   test('ทุกเคส automate ใน CSV มีโค้ดเทส (หน้าที่เริ่มเขียนแล้ว)', async () => {
-    const written: Record<string, string> = { menu: 'menu', '404': 'not-found', home: 'home' };
+    const written: Record<string, string> = { menu: 'menu', '404': 'not-found', home: 'home', 'contact-us': 'contact-us' };
     const srcDirs = [path.resolve(__dirname, '..'), path.resolve(__dirname, '..', '..', 'testdata')];
     const files = srcDirs.flatMap((d) => listTs(d));
     const source = files.map((f) => fs.readFileSync(f, 'utf8')).join('\n');
