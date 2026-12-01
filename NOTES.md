@@ -90,6 +90,28 @@
 - Careers ใน footer เป็นข้อความธรรมดา (ไม่ใช่ลิงก์) HM128 จึงผ่าน
 - network guard ปล่อย POST ของ Google Maps (iframe หน้า Contact Us) ผ่าน (`testdata/network.ts` → `ALLOWED_UNSAFE_HOSTS`)
 - focus-visible heuristic ตรวจ element และ ancestor 2 ชั้น เพราะช่องเบอร์โทรแสดงกรอบ focus ที่ wrapper
+### ยืนยันเรื่องฟอร์มไม่ส่ง request (HM100/HM101) 2026-12-01
+- รันสคริปต์แยกโดยไม่ใช้ network guard ของโปรเจกต์ (ดัก request ที่ไม่ใช่ GET/HEAD ด้วย `route.abort` ก่อนถึง server ไม่มีการส่งจริง) กรอกฟอร์มถูกต้องแล้วกดส่ง: ไม่มี POST/PUT/fetch/sendBeacon ออกไปเลย ขึ้นกรอบแดง "We couldn't send your message" ทันที → เป็นที่เว็บ (endpoint ยังไม่ต่อ Q-010) ไม่ใช่ guard
+- นับเป็นบั๊กเดียว ครอบคลุมเคส mock Loading/Success/Error/payload ของ Home (HM100, HM101), Contact Us (CT058, CT060–CT064) และ Get in Touch
+- HM088 / CT026 / CT050: ปุ่มไม่มี `text-transform` (computed = none) บนจอแสดง "Send Message" จริง จึงยังนับว่าไม่ตรง "SEND MESSAGE"
+- HM025: QA แจ้งว่า CSV ผิดเอง (Q-080 ถามแค่ว่าคำอธิบายซ้ำเป็น placeholder ไหม) ไม่นับเป็นบั๊ก รอ QA แก้ CSV
+
+## ผลรันบน UAT 2026-12-01 (Contact Us)
+screenshot เก็บถาวรที่ `reports/archive/contact-us-2026-12-01/`
+
+| เคส | project | ที่เห็นจริง | ที่ควรเป็น |
+|---|---|---|---|
+| CT058, CT060–CT064 | ทุก project | ฟอร์มไม่ส่ง request (บั๊กเดียวกับ HM100/HM101) | ส่งแล้ว Loading → Success / Error |
+| CT005 | ทุก project | ภาพ hero เป็น `<div role="img">` ว่าง | รูปโหลดสำเร็จ มี alt |
+| CT019 | ทุก project | "Open in Maps" ชี้ `https://maps.app.goo.gl/...` (ลิงก์ย่อของ Google) | โดเมน google.com/maps [assumption Q-058] |
+| CT026, CT050 | ทุก project | ปุ่ม "Send Message" | "SEND MESSAGE" (เหมือน HM088) |
+| CT027 | ทุก project | placeholder "name@company.com", "Phone number", "How can we help?" | "Your company email", "Your phone", "Your message..." (เหมือน HM089) |
+| CT039 | tablet-webkit, mobile-webkit | กด Esc แล้วรายการ Your Interest ไม่ปิด (WebKit ไม่ย้าย focus ไปที่ปุ่มเมื่อคลิก ปุ่ม Esc จึงไม่ถึง combobox) Chromium ปิดได้ | Esc ปิดรายการทุก browser |
+
+ข้อสังเกต: ข้อความ Intro เป็น "[PLACEHOLDER] Contact Us introduction copy — awaiting final wording from marketing." (CT003 ผ่านเพราะตรวจแค่ไม่ว่าง)
+
+## หลักฐาน task ใน Lark (2026-12-01)
+- สคริปต์ `automation/tools/capture-task-check.ts` (รัน `npx.cmd playwright test -c tools/capture.config.ts`) ผลที่ `reports/task-check/2026-12-01/` (ไม่อยู่ใน git)
 ## ไฟล์ Figma
 - คัดลอกจาก `C:\Users\Asus\Documents\Web Companny Figma\` มาที่ `figma/` และเปลี่ยนชื่อ ไฟล์ต้นฉบับยังอยู่ครบ
 - ขนาดไฟล์ทั้งหมดราว 150 MB (ไฟล์ใหญ่สุด about-us.png 22 MB)
