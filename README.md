@@ -84,7 +84,8 @@ Copy-Item .env.example .env   # แล้วใส่ BASE_URL
 | ตัวแปร | ความหมาย |
 |---|---|
 | `BASE_URL` | URL เว็บที่ทดสอบ ถ้าไม่ตั้ง เทสที่เปิดเว็บจะ SKIP พร้อมบอกเหตุผล ถ้าตั้งผิดรูปแบบ จะหยุดพร้อมข้อความ error |
-| `ALLOW_SUBMIT` | `yes` = ให้เคส `@submit` กดส่งฟอร์มจริง ค่าอื่น = SKIP (ดีฟอลต์ไม่ส่ง) |
+| `ALLOW_SUBMIT` | `yes` = ให้เคส `@submit` กดส่งฟอร์มจริง ค่าอื่น = SKIP (ดีฟอลต์ไม่ส่ง) request ที่เปลี่ยนข้อมูลและไม่ได้ mock จะถูกบล็อกเสมอ |
+| `WORKERS` | จำนวน worker ค่าเริ่มต้น 2 (UAT ใช้ร่วมกับทีม อย่าตั้งสูง) |
 
 ตั้งชั่วคราวใน PowerShell ได้ เช่น `$env:BASE_URL = "https://..."`
 
@@ -98,7 +99,8 @@ npx.cmd playwright test --project=mobile-webkit  # ราย project (ดูต�
 npx.cmd playwright test --project="tablet-*"     # รายขนาดจอ ทุก browser
 npx.cmd playwright test --project="*-webkit"     # ราย browser: WebKit ทุกขนาดจอ
 npx.cmd playwright test --project=desktop --project=mobile-chromium   # หลาย project
-npx.cmd playwright test --grep "@HM001"          # รายเคส
+npx.cmd playwright test --grep "@MN001"          # รายเคส
+npx.cmd playwright test --grep "@desktop"        # เคสที่ CSV ระบุว่าเฉพาะ Desktop
 npx.cmd playwright test --grep "@automate" --grep-invert "@assumption"   # ตาม tag
 npx.cmd playwright show-report ../reports/html   # เปิดรายงาน
 npm.cmd run typecheck                            # ตรวจ TypeScript
@@ -110,19 +112,26 @@ npm.cmd run typecheck                            # ตรวจ TypeScript
 |---|---|
 | `@automate` | เคสอัตโนมัติ |
 | `@manual` | เคส manual มีไว้ให้ตรง CSV จะ SKIP เสมอ |
+| `@visual` | เคส visual (เทียบ Figma ด้วยตา) จะ SKIP เสมอ |
+| `@desktop` `@tablet` `@mobile` | ขนาดจอตามคอลัมน์ Viewport ใน CSV ไม่มี tag = ทุกขนาด project อื่น SKIP |
 | `@assumption` | ค่าคาดหวังยังรอทีมยืนยัน |
 | `@needs-data` | ต้องมีข้อมูลเฉพาะบนเว็บ |
 | `@submit` | กดส่งฟอร์มจริง รันเมื่อ `ALLOW_SUBMIT=yes` |
 | `@HM001` ฯลฯ | รหัสเคส ตรงกับ `Check list ID` ใน CSV |
 
+ชื่อเทสและ tag ทั้งหมดอ่านจาก `testcases/testcases_<page>.csv` ตอนรัน (ไม่ต้องพิมพ์เอง)
+
 ตัวอย่างการเขียนเทส:
 
 ```ts
 import { test, expect } from '../../fixtures/base';
-import { Tag } from '../../utils/tags';
+import { caseMeta } from '../../fixtures/case-test';
+import { gotoRoute } from '../../utils/navigation';
 
-test('ตรวจสอบการแสดงผลหน้า Home', { tag: [Tag.automate, '@HM001'] }, async ({ page }) => {
-  await page.goto('/');
+const tc = caseMeta('home'); // อ่าน testcases/testcases_home.csv
+
+test(...tc('HM001'), async ({ page }, testInfo) => {
+  await gotoRoute(page, testInfo, '/'); // เปิด /en/ ปิด cookie banner และ SKIP ถ้าหน้ายังไม่พัฒนา
 });
 ```
 
