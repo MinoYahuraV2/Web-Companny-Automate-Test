@@ -9,8 +9,7 @@ export const FOOTER = {
   addressTh: '47/313 อาคารไคตัค ชั้น 5 ถนนป๊อปปูล่า ต.บ้านใหม่ อ.ปากเกร็ด จ.นนทบุรี 11120',
   columns: ['Service', 'About', 'Company'],
   serviceDesktop: ['Eventpass Platform', 'Eventpass Service', 'Eventpass Media', 'Eventpass Tech'],
-  /** Tablet / Mobile ลำดับต่างจาก Desktop ตามดีไซน์ (Q-014) */
-  serviceCollapsed: ['Eventpass Platform', 'Eventpass Media', 'Eventpass Service', 'Eventpass Tech'],
+  serviceCollapsed: ['Eventpass Platform', 'Eventpass Service', 'Eventpass Media', 'Eventpass Tech'],
   serviceLinks: [
     { label: 'Eventpass Platform', route: '/solutions/platform', caseId: 'HM115' },
     { label: 'Eventpass Service', route: '/solutions/service', caseId: 'HM116' },
