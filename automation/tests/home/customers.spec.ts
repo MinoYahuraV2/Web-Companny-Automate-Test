@@ -91,7 +91,7 @@ test(...tc('HM064'), async ({ page }, testInfo) => {
   expect.soft(sameRow(await boxesOf(await tabs(home).all())), 'tabs 4 อันแถวเดียว').toBe(true);
   await tab(home, 'Brands').click();
   await expect.soft(logos(home), 'โลโก้ 36 รายการ').toHaveCount(36);
-  expect.soft(columnCount(await boxesOf(await logos(home).all())), 'กริด 9 คอลัมน์').toBe(9);
+  expect.soft(columnCount(await boxesOf(await logos(home).all())), `กริด ${HOME.customers.tabletColumns} คอลัมน์`).toBe(HOME.customers.tabletColumns);
 });
 
 test(...tc('HM065'), async ({ page }, testInfo) => {

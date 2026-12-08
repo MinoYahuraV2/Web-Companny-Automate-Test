@@ -47,7 +47,7 @@ export const HOME = {
   customers: {
     headingEn: 'Our Trust Customer',
     tabsEn: ['Government and NPO', 'Corporate', 'Brands', 'Organizer'],
-    defaultTab: 'Brands',
+    defaultTab: 'Government and NPO',
     headingTh: 'ลูกค้าที่ไว้วางใจเรา',
     tabsTh: ['ภาครัฐและองค์กรไม่แสวงหากำไร', 'องค์กรเอกชน', 'แบรนด์', 'ผู้จัดงาน'],
     brands: [
@@ -56,7 +56,8 @@ export const HOME = {
       'PARADISE PARK', 'THE MALL', 'KARMART', 'KFC', 'ETUDE', 'Café Amazon', 'CPN Life', 'Lazada', "L'ORÉAL",
       'cute press', 'BEAUTRIUM', 'MAYBELLINE', 'Big C', 'AKA', 'cmg', 'NIVEA', 'fitflop', 'Pepper Lunch',
     ],
-    mobileColumns: 6,
+    tabletColumns: 6,
+    mobileColumns: 3,
   },
   support: {
     heading: 'Eventpass Support',
