@@ -112,7 +112,7 @@ screenshot เก็บถาวรที่ `reports/archive/contact-us-2026-12
 
 ## กลุ่ม "รอภาพจริง" (ไม่นับเป็นบั๊ก ตามกติกาผู้ใช้ 2026-12-01)
 กล่องภาพว่าง `<div role="img">` / alt แบบ placeholder (logo 1…36, Partner 1–8, [PLACEHOLDER] Describe…) เคสยังคงอยู่และ fail ตามเดิม แต่ติดป้าย "รอภาพ"
-- Home: HM001, HM004–HM006, HM058, HM063, HM078, HM079, HM085, HM008 ส่วนภาพของ banner Our Solution (HM033–HM035, HM050, HM054 ยังนับเป็นบั๊กเพราะข้อความ/ชิปไม่มีใน DOM)
+- Home: HM001, HM004–HM006, HM058, HM063, HM078, HM079, HM085 ส่วนภาพของ banner Our Solution (HM033–HM035, HM050, HM054 ยังนับเป็นบั๊กเพราะข้อความ/ชิปไม่มีใน DOM)
 - Contact Us: CT005
 - Get in Touch: GT008 (ไม่มีภาพประกอบในคอลัมน์ขวา)
 
