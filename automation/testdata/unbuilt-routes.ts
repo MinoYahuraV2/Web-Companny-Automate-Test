@@ -1,15 +1,11 @@
-import { ROUTES, routeOf } from './routes';
+import { routeOf } from './routes';
 
 /**
  * หน้าที่ยังไม่ได้พัฒนาบน UAT (ตอบ 404)
- * ที่มา: Lark 2026-12-01 — Tech อยู่ระหว่างทำ, Platform และ Media ยังไม่เริ่ม
- * เคสที่ต้องไปหน้าเหล่านี้จะ SKIP เอง เมื่อหน้าเสร็จให้ลบออกจากรายการ แล้วเคสจะกลับมารัน
+ * ประวัติ: 2026-12-01 Platform, Media, Tech ยังตอบ 404 (Lark) → 2026-12-08 ทุกหน้าตอบ 200 แล้ว เอาออกจากรายการ
+ * เคสที่ต้องไปหน้าในรายการนี้จะ SKIP เอง เมื่อหน้าเสร็จให้ลบออก แล้วเคสจะกลับมารัน
  */
-export const UNBUILT_ROUTES: ReadonlyArray<{ route: string; reason: string }> = [
-  { route: ROUTES.solutionPlatform, reason: 'หน้ายังไม่พัฒนา (Lark 2026-12-01)' },
-  { route: ROUTES.solutionMedia, reason: 'หน้ายังไม่พัฒนา (Lark 2026-12-01)' },
-  { route: ROUTES.solutionTech, reason: 'หน้ายังไม่พัฒนา (Lark 2026-12-01)' },
-];
+export const UNBUILT_ROUTES: ReadonlyArray<{ route: string; reason: string }> = [];
 
 /** คืนเหตุผลถ้า path (มีหรือไม่มี /en/, hash ก็ได้) เป็นหน้าที่ยังไม่พัฒนา */
 export function unbuiltReason(pathOrUrl: string): string | undefined {

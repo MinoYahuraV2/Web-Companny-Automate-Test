@@ -110,6 +110,30 @@ screenshot เก็บถาวรที่ `reports/archive/contact-us-2026-12
 
 ข้อสังเกต: ข้อความ Intro เป็น "[PLACEHOLDER] Contact Us introduction copy — awaiting final wording from marketing." (CT003 ผ่านเพราะตรวจแค่ไม่ว่าง)
 
+## กลุ่ม "รอภาพจริง" (ไม่นับเป็นบั๊ก ตามกติกาผู้ใช้ 2026-12-01)
+กล่องภาพว่าง `<div role="img">` / alt แบบ placeholder (logo 1…36, Partner 1–8, [PLACEHOLDER] Describe…) เคสยังคงอยู่และ fail ตามเดิม แต่ติดป้าย "รอภาพ"
+- Home: HM001, HM004–HM006, HM058, HM063, HM078, HM079, HM085, HM008 ส่วนภาพของ banner Our Solution (HM033–HM035, HM050, HM054 ยังนับเป็นบั๊กเพราะข้อความ/ชิปไม่มีใน DOM)
+- Contact Us: CT005
+- Get in Touch: GT008 (ไม่มีภาพประกอบในคอลัมน์ขวา)
+
+## API ของ shared code ที่เปลี่ยน (แจ้ง Codex)
+- 2026-12-08 `testdata/unbuilt-routes.ts`: `UNBUILT_ROUTES` เป็นรายการว่าง (Platform/Media/Tech ตอบ 200 แล้ว) ฟังก์ชัน `isUnbuilt` / `unbuiltReason` / `skipIfUnbuilt` ยังใช้ได้เหมือนเดิม
+- 2026-12-08 `utils/form-mock.ts`: เพิ่ม export `NO_REQUEST_MESSAGE` (เพิ่มอย่างเดียว ไม่เปลี่ยน signature เดิม) และ `mockFormSubmit` ไม่ดัก POST ของโดเมนใน `ALLOWED_UNSAFE_HOSTS`
+- 2026-12-08 เพิ่ม `pages/components/GetInTouchDialog.ts` (popup Get in Touch, `openFromNavbar()`, `isModal()`)
+
+## ผลรันบน UAT 2026-12-08 (Get in Touch, workers=2)
+| เคส | project | ที่เห็นจริง | ที่ควรเป็น |
+|---|---|---|---|
+| GT057–GT061, GT063–GT069, GT071, GT072 | ทุก project | ฟอร์มไม่ส่ง request (บั๊กเดียวกับ HM100/HM101 endpoint ยังไม่ต่อ) | Loading → Success / Send Failed |
+| GT021, GT022, GT025 | ทุก project | placeholder "name@company.com", "Phone number", "How can we help?" | "Your company email", "Your phone", "Your message..." |
+| GT026 | ทุก project | ปุ่ม "Send Message" | "SEND MESSAGE" |
+| GT038, GT042 | ทุก project | blur ช่อง Name / Company Email ที่ว่าง ไม่แสดง error (ขึ้นเมื่อกดส่งเท่านั้น) | แสดง error on blur |
+| GT004 | ทุก project | ไม่มีปุ่ม Get in Touch ท้ายหน้า (section สุดท้าย/footer) | มีปุ่มเปิด popup ท้ายหน้า |
+| GT006 | tablet ×2 | ฟิลด์ 1 คอลัมน์ | grid 2 คอลัมน์ (Name / Email, Phone / Interest) |
+| GT018 | tablet ×2, mobile ×2 | ปิด popup แล้ว focus ไม่กลับไปที่ปุ่ม Get in Touch ในเมนู ≡ (เมนูปิดไปแล้ว) | focus กลับที่ปุ่มที่ใช้เปิด |
+| GT035 | ทุก project | เปิดจากหน้า Platform / Media: ตัวเลือกเป็นชุดเดียวกับ Home ไม่มีค่าเริ่มต้น (Service มีชุดของตัวเอง แต่ไม่มีค่าเริ่มต้น) | ตัวเลือกของ solution และเลือกค่าเริ่มต้นตามหน้า |
+| GT036 | ทุก project | หน้า Tech: Your Interest ไม่เป็น multi-select (`aria-multiselectable` ไม่มี) | เลือกได้หลายข้อ |
+| GT029 | tablet-webkit | กด Esc แล้ว list ไม่ปิด (WebKit เหมือน CT039) | Esc ปิด list |
 ## หลักฐาน task ใน Lark (2026-12-01)
 - สคริปต์ `automation/tools/capture-task-check.ts` (รัน `npx.cmd playwright test -c tools/capture.config.ts`) ผลที่ `reports/task-check/2026-12-01/` (ไม่อยู่ใน git)
 ## ไฟล์ Figma

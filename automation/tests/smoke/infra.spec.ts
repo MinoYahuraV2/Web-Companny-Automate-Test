@@ -32,8 +32,7 @@ test.describe('Smoke: infra', { tag: Tag.smoke }, () => {
   });
 
   test('route ที่ยังไม่พัฒนา และการแปลง path', async () => {
-    expect(isUnbuilt('/solutions/platform')).toBe(true);
-    expect(isUnbuilt('/en/solutions/tech/#venue')).toBe(true);
+    expect(isUnbuilt('/en/solutions/tech/#venue')).toBe(false); // 2026-12-08 ทุกหน้าพัฒนาแล้ว
     expect(isUnbuilt('/en/solutions/service/')).toBe(false);
     expect(localePath('/solutions/service#event-tools')).toBe('/en/solutions/service/#event-tools');
     expect(routeOf('https://x.test/th/about-us/#leadership')).toBe('/about-us');
@@ -43,7 +42,7 @@ test.describe('Smoke: infra', { tag: Tag.smoke }, () => {
   });
 
   test('ทุกเคส automate ใน CSV มีโค้ดเทส (หน้าที่เริ่มเขียนแล้ว)', async () => {
-    const written: Record<string, string> = { menu: 'menu', '404': 'not-found', home: 'home', 'contact-us': 'contact-us' };
+    const written: Record<string, string> = { menu: 'menu', '404': 'not-found', home: 'home', 'contact-us': 'contact-us', 'get-in-touch': 'get-in-touch' };
     const srcDirs = [path.resolve(__dirname, '..'), path.resolve(__dirname, '..', '..', 'testdata')];
     const files = srcDirs.flatMap((d) => listTs(d));
     const source = files.map((f) => fs.readFileSync(f, 'utf8')).join('\n');

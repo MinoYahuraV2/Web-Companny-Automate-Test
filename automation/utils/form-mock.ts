@@ -11,11 +11,10 @@ function isAllowedHost(url: string): boolean {
   }
 }
 
-/**
- * mock การส่งฟอร์ม: ดัก POST/PUT/PATCH/DELETE ทุกตัวของหน้า แล้วตอบแทน backend
- * (ยังไม่รู้ endpoint จริง Q-010 จึงดักทุก request ที่เปลี่ยนข้อมูล)
- * ไม่มี request ใดไปถึง server จริง เพราะ route.fulfill / route.abort ตอบแทนทั้งหมด
- */
+/** ข้อความมาตรฐานเมื่อฟอร์มไม่ส่ง request เลย (ยืนยันแล้ว 2026-12-01 ว่าเป็นที่เว็บ ไม่ใช่ guard) */
+export const NO_REQUEST_MESSAGE =
+  'ฟอร์มไม่ส่ง request ใดออกไปเลย (endpoint ยังไม่ต่อ Q-010 — บั๊กเดียวกับ HM100/HM101)';
+
 export interface FormMockOptions {
   status?: number;
   body?: string;
@@ -36,6 +35,11 @@ export interface FormMock {
   waitForRequest(timeoutMs?: number): Promise<Request>;
 }
 
+/**
+ * mock การส่งฟอร์ม: ดัก POST/PUT/PATCH/DELETE ทุกตัวของหน้า (ยกเว้นโดเมนใน ALLOWED_UNSAFE_HOSTS) แล้วตอบแทน backend
+ * (ยังไม่รู้ endpoint จริง Q-010 จึงดักทุก request ที่เปลี่ยนข้อมูล)
+ * ไม่มี request ใดไปถึง server จริง เพราะ route.fulfill / route.abort ตอบแทนทั้งหมด
+ */
 export async function mockFormSubmit(page: Page, initial: FormMockOptions = {}): Promise<FormMock> {
   let opts: FormMockOptions = { status: 200, body: '{"ok":true}', ...initial };
   const requests: FormMock['requests'] = [];
