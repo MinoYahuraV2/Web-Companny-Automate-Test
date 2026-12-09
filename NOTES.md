@@ -1,4 +1,4 @@
-# NOTES – สิ่งที่ค้าง / คำถามถึงทีม (อัปเดต 2026-12-01)
+# NOTES – สิ่งที่ค้าง / คำถามถึงทีม (อัปเดต 2026-12-09)
 
 ## เว็บที่ทดสอบ (UAT)
 - `BASE_URL=https://eventpass-group-uat.eventpass.biz` ตั้งใน `automation/.env` (ไม่ขึ้น git) หน้าแรก `/en/`
@@ -120,6 +120,7 @@ screenshot เก็บถาวรที่ `reports/archive/contact-us-2026-12
 - 2026-12-08 `testdata/unbuilt-routes.ts`: `UNBUILT_ROUTES` เป็นรายการว่าง (Platform/Media/Tech ตอบ 200 แล้ว) ฟังก์ชัน `isUnbuilt` / `unbuiltReason` / `skipIfUnbuilt` ยังใช้ได้เหมือนเดิม
 - 2026-12-08 `utils/form-mock.ts`: เพิ่ม export `NO_REQUEST_MESSAGE` (เพิ่มอย่างเดียว ไม่เปลี่ยน signature เดิม) และ `mockFormSubmit` ไม่ดัก POST ของโดเมนใน `ALLOWED_UNSAFE_HOSTS`
 - 2026-12-08 เพิ่ม `pages/components/GetInTouchDialog.ts` (popup Get in Touch, `openFromNavbar()`, `isModal()`)
+- 2026-12-09 เพิ่ม `testdata/evp-form.ts` (`EVP_FORMS`, `EVP_LIST`, `EVP_SINGLE`, `EVP_SECTION`: ตัวเลือก Your Interest / หัวกลุ่ม / เส้นคั่น / source ของฟอร์มท้ายหน้า EVP ทั้ง 4) และ `tests/get-in-touch/evp-form.spec.ts` (GT035, GT036, GT085–GT100) · GT035/GT036 เดิมใน `fields.spec.ts` (เปิด popup จาก Navbar หน้า EVP) ลบออกตาม Q-090
 
 ## ผลรันบน UAT 2026-12-08 (Get in Touch, workers=2)
 | เคส | project | ที่เห็นจริง | ที่ควรเป็น |
@@ -131,9 +132,34 @@ screenshot เก็บถาวรที่ `reports/archive/contact-us-2026-12
 | GT004 | ทุก project | ไม่มีปุ่ม Get in Touch ท้ายหน้า (section สุดท้าย/footer) | มีปุ่มเปิด popup ท้ายหน้า |
 | GT006 | tablet ×2 | ฟิลด์ 1 คอลัมน์ | grid 2 คอลัมน์ (Name / Email, Phone / Interest) |
 | GT018 | tablet ×2, mobile ×2 | ปิด popup แล้ว focus ไม่กลับไปที่ปุ่ม Get in Touch ในเมนู ≡ (เมนูปิดไปแล้ว) | focus กลับที่ปุ่มที่ใช้เปิด |
-| GT035 | ทุก project | เปิดจากหน้า Platform / Media: ตัวเลือกเป็นชุดเดียวกับ Home ไม่มีค่าเริ่มต้น (Service มีชุดของตัวเอง แต่ไม่มีค่าเริ่มต้น) | ตัวเลือกของ solution และเลือกค่าเริ่มต้นตามหน้า |
-| GT036 | ทุก project | หน้า Tech: Your Interest ไม่เป็น multi-select (`aria-multiselectable` ไม่มี) | เลือกได้หลายข้อ |
+| GT035 (เคสเดิม ยกเลิก 2026-12-09 ตาม Q-090) | ทุก project | เปิดจากหน้า Platform / Media: ตัวเลือกเป็นชุดเดียวกับ Home ไม่มีค่าเริ่มต้น (Service มีชุดของตัวเอง แต่ไม่มีค่าเริ่มต้น) | ตัวเลือกของ solution และเลือกค่าเริ่มต้นตามหน้า |
+| GT036 (เคสเดิม ยกเลิก 2026-12-09 ตาม Q-090) | ทุก project | หน้า Tech: Your Interest ไม่เป็น multi-select (`aria-multiselectable` ไม่มี) | เลือกได้หลายข้อ |
 | GT029 | tablet-webkit | กด Esc แล้ว list ไม่ปิด (WebKit เหมือน CT039) | Esc ปิด list |
+## ผลรันบน UAT 2026-12-09 (Get in Touch GT001–GT100, workers=2)
+| project | pass | fail | skip |
+|---|---|---|---|
+| desktop | 51 | 26 | 23 |
+| tablet-chromium | 50 | 28 | 22 |
+| tablet-webkit | 49 | 29 | 22 |
+| mobile-chromium | 53 | 28 | 19 |
+| mobile-webkit | 53 | 28 | 19 |
+| รวม | 256 | 139 | 105 |
+
+- skip: เคสที่ CSV จำกัดขนาดจอ (ไม่ใช่ขนาดจอของ project), manual GT027/GT078/GT083/GT084, visual GT034/GT062/GT079–GT082, GT076 (popup ไม่มี URL/hash ของตัวเอง Q-009)
+- fail เดิมของ popup (GT004, GT006, GT008, GT018, GT029, GT038, GT042, GT057–GT072) อาการเหมือนตาราง 2026-12-08 · GT008 อยู่กลุ่ม "รอภาพจริง"
+
+เคสที่ fail เพราะเว็บยังไม่ตรง (ใหม่/เขียนใหม่ตาม Q-090):
+| เคส | project | ที่เห็นจริง | ที่ควรเป็น |
+|---|---|---|---|
+| GT035 | desktop, tablet ×2 | หน้า EVP ทั้ง 4 ยังแสดงปุ่ม Get in Touch บน Navbar (Tablet อยู่ในแผงเมนู ≡) | ซ่อนปุ่มบน Navbar ใช้ฟอร์มท้ายหน้าแทน |
+| GT036 | mobile ×2 | เมนู ≡ ของหน้า EVP ทั้ง 4 ยังมีปุ่ม Get in Touch | ไม่มีปุ่ม [assumption Q-090] |
+| GT088, GT089, GT090 | ทุก project | ไม่มีเส้นคั่นก่อน "Other Eventpass Solutions" (ระยะห่างเท่ารายการอื่น ยืนยันจากภาพ) | มีเส้นคั่นตามดีไซน์ |
+| GT089, GT094 (Service) | ทุก project / mobile ×2 | Service ไม่มีหัวกลุ่ม "SERVICE FOR EVENT" (Platform/Media/Tech มี) | มีหัวกลุ่ม |
+| GT093 | tablet ×2 | ช่องแสดง "Registration & Ticketing, Attendee Management" | "Registration & Ticketing +1" |
+| GT095 | mobile ×2 | bottom sheet Tech หัวเป็น "Your Interest" และไม่มีปุ่ม "Done (n selected)" (มีแค่ ✕) | หัว "I'm interested in" + ปุ่ม Done นับจำนวน |
+| GT097, GT098, GT099, GT100 | ทุก project | ฟอร์มท้ายหน้า EVP ไม่ส่ง request เลย (กดส่งแล้วขึ้น "We couldn't send your message" ทันทีแม้ mock 200) | ส่ง POST (interest string / interests array, source = หน้านั้น) → Success / Send Failed ตาม mock · บั๊กเดียวกับ HM100/HM101 |
+
+ผ่าน: GT001 (ปุ่มบน Navbar หน้า Home), GT085–GT087, GT091, GT092, GT096 (ส่งว่าง error 3 ช่อง ไม่มี request), GT093 desktop/mobile, GT094 Platform/Media
 ## หลักฐาน task ใน Lark (2026-12-01)
 - สคริปต์ `automation/tools/capture-task-check.ts` (รัน `npx.cmd playwright test -c tools/capture.config.ts`) ผลที่ `reports/task-check/2026-12-01/` (ไม่อยู่ใน git)
 ## ไฟล์ Figma

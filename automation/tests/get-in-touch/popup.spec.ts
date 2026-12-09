@@ -29,7 +29,16 @@ async function expectDefaultForm(dlg: GetInTouchDialog) {
 }
 
 test(...tc('GT001'), async ({ page }, testInfo) => {
-  const { dlg } = await openOnHome(page, testInfo);
+  // Q-090: ปุ่มบน Navbar แสดงเฉพาะหน้า Home (หน้า EVP ตรวจใน GT035)
+  await gotoRoute(page, testInfo, ROUTES.home);
+  const dlg = new GetInTouchDialog(page);
+  if (!(await dlg.header.isCollapsed())) {
+    const btn = await boxOf(dlg.header.getInTouch);
+    const bar = await boxOf(dlg.header.banner);
+    expect.soft(btn.x + btn.width / 2, 'ปุ่มอยู่ฝั่งขวาของ Navbar').toBeGreaterThan(bar.x + bar.width / 2);
+    expect.soft(btn.y + btn.height, 'ปุ่มอยู่ในแถบ Navbar').toBeLessThanOrEqual(bar.y + bar.height + 1);
+  }
+  await dlg.openFromNavbar();
   await expect(dlg.root).toBeVisible();
   expect(await dlg.isModal(), 'dialog แบบ modal (aria-modal="true" หรือ native showModal)').toBe(true);
   await expect(dlg.heading).toHaveText('Get in Touch');

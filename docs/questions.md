@@ -67,7 +67,7 @@ Q-004 เป็นต้นไปรวบรวมจาก `docs/requirements/
 | Q-080 | Home | BU cards เวอร์ชัน TH ใช้คำอธิบายเดียวกันทุกการ์ด — เป็น placeholder หรือไม่ ขอข้อความจริง | ค่า expected ข้อความ TH | รอตอบ |
 | Q-081 | Home | ปุ่ม Solution banner ใน TH ยังเป็น "EXPLORE" ขณะที่ BU cards ใช้ `ดูเพิ่มเติม` — ตั้งใจหรือควรแปล | ค่า expected label ปุ่ม TH | รอตอบ |
 | Q-082 | Home | ไม่มีดีไซน์ Tablet TH / Mobile TH — ข้อความไทยยาว (เช่น "ภาครัฐและองค์กรไม่แสวงหากำไร") ต้องตัดบรรทัด/เลื่อน (scroll) อย่างไร | เคส responsive TH / overflow | รอตอบ |
-| Q-083 | Home | Our Trust Partner แสดงโลโก้ต่อหน้าไม่เท่ากัน (Desktop 8, Tablet 6) — จำนวนต่อหน้าแต่ละ breakpoint (รวม Mobile) คือเท่าไร | ค่า expected จำนวนโลโก้/หน้า | รอตอบ |
+| Q-083 | Home | Our Trust Partner แสดงโลโก้ต่อหน้าไม่เท่ากัน (Desktop 8, Tablet 6) — จำนวนต่อหน้าแต่ละ breakpoint (รวม Mobile) คือเท่าไร → **ผู้ใช้ 2026-12-08: dev ยังไม่มีข้อมูลพาร์ตเนอร์ ปล่อยว่างไว้ก่อน ไม่นับเป็นบั๊ก** เช็กลูกศร/จำนวนอีกรอบเมื่อได้ข้อมูล | ค่า expected จำนวนโลโก้/หน้า | รอข้อมูล |
 | Q-085 | Home | carousel Our Solution / Our Trust Customer / Our Trust Partner เล่นอัตโนมัติ (autoplay) หรือไม่ ถ้ามี interval เท่าไร หยุดเมื่อ hover/focus ไหม | กระทบ HM032, HM036–HM046, HM080–HM081 (expected และการ mask/รอใน visual) | รอตอบ |
 
 ## Menu
@@ -75,7 +75,7 @@ Q-004 เป็นต้นไปรวบรวมจาก `docs/requirements/
 |---|---|---|---|---|
 | Q-031 | Menu | "Solution for Event เป็น Active ทุกหน้า EVP" — ครอบคลุม URL ใด (เฉพาะ /solutions/* หรือทั้งเว็บ) | เคส active state | รอตอบ |
 | Q-032 | Menu | Desktop: hover กับ click ใช้ร่วมกันอย่างไร (click ซ้ำปิดได้ไหม, touch ขนาด desktop) | เคสเปิด/ปิด mega menu | รอตอบ |
-| Q-033 | Menu | Tablet มี body scroll lock เหมือน Mobile ไหม? Esc ปิดได้บน Tablet/Mobile ไหม? | เคส keyboard/scroll | รอตอบ |
+| Q-033 | Menu | Tablet มี body scroll lock เหมือน Mobile ไหม? Esc ปิดได้บน Tablet/Mobile ไหม? → **ผู้ใช้ 2026-12-08: เรื่องกด Tab แล้วหลุดออกจากเมนูเต็มจอบน Mobile (BUG-09 / MN096) ตัดออก ไม่นับเป็นบั๊ก** · ที่ยังรอ: scroll lock บน Tablet, Esc | เคส keyboard/scroll | ตอบบางส่วน |
 | Q-034 | Menu | ปุ่ม Hamburger สถานะปิดไม่มีในภาพ (มีแค่ X) | locator/visual ของปุ่ม | รอตอบ |
 | Q-035 | Menu | Accordion Tablet/Mobile เริ่มต้นหุบเสมอ และกางได้ครั้งละหนึ่งเท่านั้นหรือไม่ | เคส accordion | รอตอบ |
 
@@ -118,6 +118,8 @@ Q-004 เป็นต้นไปรวบรวมจาก `docs/requirements/
 | Q-077 | Tech | AI cards บน Tablet เป็น 3+2 เหลือช่องว่างในแถวล่าง — ตั้งใจชิดซ้าย หรือควรจัดกึ่งกลาง / รอการ์ดที่ 6 (ดู Q-055) | visual/layout tablet | รอตอบ |
 | Q-084 | Tech | สีคำอธิบาย/หัวข้อย่อยของ platform บน Tablet/Mobile สลับเทา/เข้ม — ตั้งใจหรือไม่ | visual T/M | รอตอบ |
 | Q-088 | Platform, Media, Tech | `/en/solutions/platform/`, `/en/solutions/media/`, `/en/solutions/tech/` ตอบ 404 บน UAT — ยืนยันกำหนดส่ง (Lark: Tech = In Progress, Platform/Media = ยังไม่เริ่ม) | วางแผนรอบทดสอบ SP/SM/ST และ link checker ต้อง exclude ชั่วคราว | รอตอบ |
+| Q-089 | About Us | ชื่อการ์ดค่านิยม (Customer Centric, Seamlessness, Passion, Success) ในหน้าภาษาไทยให้คงเป็นภาษาอังกฤษใช่ไหม → **ผู้ใช้ 2026-12-09: คงเป็นภาษาอังกฤษได้ ไม่นับเป็นบั๊ก** (ถามไว้ให้ dev/marketing ยืนยันเท่านั้น) | เคส TH ของ Values | ตอบแล้ว |
+| Q-090 | Home, Platform, Service, Media, Tech | ปุ่ม Get in Touch มุมขวาบนของแถบเมนูต้องแสดงทุกหน้า และป๊อปอัปต้องใช้ตัวเลือกตามหน้าที่เปิดไหม? → **คำตอบ (หัวหน้า ผ่านผู้ใช้ 2026-12-09): หน้า Home แสดงปุ่ม Get in Touch มุมขวาบน · หน้า EVP ทั้ง 4 หน้า (Platform / Service / Media / Tech) ต้องซ่อนปุ่มนี้ และใช้ฟอร์ม Get in Touch ท้ายหน้าของแต่ละ EVP แทน** · ที่ยังไม่ชัด: หน้าอื่น (About Us, Contact Us, Legal, 404) แสดงปุ่มไหม และบนมือถือ/Tablet ปุ่มในเมนู ≡ ต้องซ่อนด้วยไหม | เคส Navbar ทุกหน้า, GT035/GT036, BUG-06 | ตอบบางส่วน |
 
 ## Contact Us
 | รหัส | หน้า | คำถาม | ทำไมต้องรู้ | สถานะ |

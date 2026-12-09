@@ -2,15 +2,14 @@ import { test, expect } from '../../fixtures/base';
 import { caseMeta } from '../../fixtures/case-test';
 import { GetInTouchDialog } from '../../pages/components/GetInTouchDialog';
 import { CONTACT_FORM } from '../../testdata/contact-form';
-import { ROUTES, localePath } from '../../testdata/routes';
-import { isUnbuilt, unbuiltReason } from '../../testdata/unbuilt-routes';
+import { ROUTES } from '../../testdata/routes';
 import { mockFormSubmit } from '../../utils/form-mock';
 import { boxOf } from '../../utils/layout';
-import { gotoRoute, skipIfUnbuilt } from '../../utils/navigation';
+import { gotoRoute } from '../../utils/navigation';
 import { norm } from '../../utils/text';
 import type { Locator, Page, TestInfo } from '@playwright/test';
 
-/** popup Get in Touch: ฟิลด์ ตัวเลือก และ validation (GT020–GT056) */
+/** popup Get in Touch: ฟิลด์ ตัวเลือก และ validation (GT020–GT056 ยกเว้น GT035/GT036 ที่ย้ายไป evp-form.spec.ts ตาม Q-090) */
 const tc = caseMeta('get-in-touch');
 
 const MSG = {
@@ -157,31 +156,6 @@ test(...tc('GT033'), async ({ page }, testInfo) => {
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
   await expect(form.interest).not.toHaveText(CONTACT_FORM.placeholders.interest);
-});
-
-test(...tc('GT035'), async ({ page }, testInfo) => {
-  const targets = [ROUTES.solutionPlatform, ROUTES.solutionService, ROUTES.solutionMedia];
-  for (const r of targets.filter((x) => isUnbuilt(x))) testInfo.annotations.push({ type: 'skipped-route', description: unbuiltReason(r)! });
-  const built = targets.filter((x) => !isUnbuilt(x));
-  testInfo.skip(built.length === 0, 'หน้า solution ทุกหน้ายังไม่พัฒนา');
-  for (const route of built) {
-    const { dlg, form } = await open(page, testInfo, route);
-    const selected = norm(await form.interest.innerText());
-    const lb = await form.openInterest();
-    const opts = (await lb.getByRole('option').allInnerTexts()).map((t) => t.split('\n')[0].trim());
-    testInfo.annotations.push({ type: 'observed', description: `${localePath(route)}: ค่าเริ่มต้น "${selected}" ตัวเลือก ${opts.join(' | ')}` });
-    expect.soft(opts, `${route}: ตัวเลือกเป็นรายการย่อยของ solution (ไม่ใช่ชุดหน้า Home)`).not.toEqual(CONTACT_FORM.interestOptions.map((o) => o.label));
-    expect.soft(selected, `${route}: มีค่าเริ่มต้นถูกเลือก`).not.toBe(CONTACT_FORM.placeholders.interest);
-    await page.keyboard.press('Escape');
-    await dlg.close.click().catch(() => {});
-  }
-});
-
-test(...tc('GT036'), async ({ page }, testInfo) => {
-  skipIfUnbuilt(testInfo, ROUTES.solutionTech);
-  const { form } = await open(page, testInfo, ROUTES.solutionTech);
-  const lb = await form.openInterest();
-  await expect(lb).toHaveAttribute('aria-multiselectable', 'true');
 });
 
 test(...tc('GT037'), async ({ page }, testInfo) => {
